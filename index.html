@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yael Kravitz | Software & AI Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Assistant', sans-serif;
+            background-color: #030712;
+            overflow-x: hidden;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Top Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #a855f7, #3b82f6, #06b6d4);
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Dynamic Aurora Background */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(147, 51, 234, 0.22) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, rgba(6, 182, 212, 0.22) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.14) 0%, transparent 60%);
+            filter: blur(80px);
+        }
+
+        /* Cursor Spotlight Glow */
+        #cursor-glow {
+            position: fixed;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(147, 51, 234, 0.07) 40%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Particle Network Canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        /* Terminal Window Styling */
+        .terminal-window {
+            background: rgba(8, 13, 26, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(34, 211, 238, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .terminal-side-module {
+            background: rgba(8, 13, 26, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: border-color 0.3s ease, transform 0.25s ease, background 0.3s ease;
+        }
+        .terminal-side-module:hover {
+            border-color: rgba(34, 211, 238, 0.35);
+            background: rgba(12, 19, 36, 0.88);
+            transform: translateY(-4px);
+        }
+
+        /* Navigation Links */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #a855f7, #06b6d4);
+            transition: width 0.3s ease, left 0.3s ease;
+            border-radius: 2px;
+        }
+        .nav-link:hover {
+            color: #22d3ee;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Subtle Interactive Buttons */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transition: left 0.6s ease;
+        }
+        .btn-shimmer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.22);
+        }
+        .btn-shimmer:hover::before {
+            left: 140%;
+        }
+
+        /* 3D Tilt & Hover Cards */
+        .tilt-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out, box-shadow 0.35s ease, background 0.35s ease;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .tilt-card .card-spotlight {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(34, 211, 238, 0.16), transparent 70%);
+        }
+        .tilt-card:hover .card-spotlight {
+            opacity: 1;
+        }
+        .tilt-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.75), rgba(6, 182, 212, 0.75));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.22);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        .tilt-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Filter Tabs */
+        .filter-btn {
+            transition: all 0.25s ease;
+        }
+        .filter-btn.active {
+            background: rgba(34, 211, 238, 0.16);
+            border-color: rgba(34, 211, 238, 0.65);
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(6, 182, 212, 0.18);
+        }
+
+        /* Tech Chip */
+        .tech-chip {
+            transition: all 0.2s ease;
+        }
+        .tech-chip:hover {
+            transform: translateY(-2px);
+            border-color: rgba(34, 211, 238, 0.5);
+            background: rgba(34, 211, 238, 0.12);
+            color: #ffffff;
+        }
+
+        #ai-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        #ai-messages::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.5);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <div id="scroll-progress"></div>
+    <div class="aurora-bg"></div>
+    <div id="cursor-glow" style="opacity: 0;"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-panel border-b border-white/10 py-4 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" id="brand-logo" class="text-xl font-extrabold bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                Yael Kravitz
+            </a>
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex gap-7 text-sm font-semibold">
+                    <a href="#about" class="nav-link portfolio-nav" data-en="About" data-he="אודותיי">About</a>
+                    <a href="#projects" class="nav-link portfolio-nav" data-en="Projects" data-he="פרויקטים">Projects</a>
+                    <a href="#skills" class="nav-link portfolio-nav" data-en="Technologies" data-he="טכנולוגיות">Technologies</a>
+                    <a href="#education" class="nav-link portfolio-nav" data-en="Education" data-he="השכלה">Education</a>
+                    <a href="#resume" class="nav-link portfolio-nav" data-en="Resume" data-he="קורות חיים">Resume</a>
+                    <a href="#contact" class="nav-link portfolio-nav" data-en="Contact" data-he="צור קשר">Contact</a>
+                </nav>
+                <button id="lang-toggle" class="btn-shimmer px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold tracking-wide cursor-pointer">
+                    עברית
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN PORTFOLIO VIEW ================= -->
+    <main id="main-portfolio-view">
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center px-6 pt-28 pb-16">
+            <div class="max-w-4xl text-center space-y-7 z-10">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-cyan-300 text-xs font-mono-code tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    <span id="hero-badge" data-en="Software & AI Engineer" data-he="מהנדסת תוכנה ובינה מלאכותית">Software & AI Engineer</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight">
+                    <span class="block text-white mb-3">Yael Kravitz</span>
+                    <span id="hero-headline" class="block text-2xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent" 
+                          data-en="Building Intelligent Systems That Never Guess." 
+                          data-he="בונה מערכות חכמות, מדויקות ואמינות מקצה לקצה.">
+                        Building Intelligent Systems That Never Guess.
+                    </span>
+                </h1>
+
+                <p id="hero-sub" class="text-base md:text-lg text-gray-300 max-w-2xl mx-auto font-light leading-relaxed"
+                   data-en="I design autonomous multi-agent pipelines, deterministic code guardrails, and scalable full-stack applications—backed by root-level hardware and real-time systems engineering."
+                   data-he="מפתחת מערכות Multi-Agent AI, מנועי חישוב ו-Guardrails דטרמיניסטיים ואפליקציות Full-Stack סקיילביליות — מתוך הבנה הנדסית עמוקה שמתחילה ברמת החומרה ומערכות זמן אמת.">
+                    I design autonomous multi-agent pipelines, deterministic code guardrails, and scalable full-stack applications—backed by root-level hardware and real-time systems engineering.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-4">
+                    <a href="#projects" class="btn-shimmer px-7 py-3.5 rounded-xl glass-panel border-cyan-400/40 hover:border-cyan-400 hover:bg-cyan-500/15 font-bold flex items-center gap-2 text-white">
+                        <i class="fas fa-folder-open text-cyan-400"></i>
+                        <span data-en="Explore Work" data-he="צפייה בפרויקטים">Explore Work</span>
+                    </a>
+                    <a href="#resume" class="btn-shimmer px-7 py-3.5 rounded-xl glass-panel hover:border-purple-400/50 hover:bg-white/10 font-bold flex items-center gap-2 text-white">
+                        <i class="fas fa-file-pdf text-purple-400"></i>
+                        <span data-en="Resume" data-he="קורות חיים">Resume</span>
+                    </a>
+                    <a href="https://github.com/y33144803-pixel" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-6 py-3.5 rounded-xl glass-panel hover:border-white/30 hover:bg-white/10 font-bold flex items-center gap-2 text-white">
+                        <i class="fab fa-github text-lg text-gray-200"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Full-Width Terminal Window + 3 Cards Underneath) -->
+        <section id="about" class="py-20 px-6 max-w-6xl mx-auto z-10 relative">
+            <div class="text-center mb-14">
+                <div class="inline-block">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-3" data-en="About Me" data-he="אודותיי">About Me</h2>
+                    <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Full-Width Terminal Window -->
+                <div class="terminal-window rounded-2xl overflow-hidden">
+                    <!-- Terminal Title Bar -->
+                    <div dir="ltr" class="px-5 py-3.5 bg-slate-900/95 border-b border-white/10 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/85"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400/85"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/85"></span>
+                        </div>
+                        <div class="font-mono-code text-xs text-gray-400 flex items-center gap-2">
+                            <i class="fas fa-terminal text-cyan-400"></i>
+                            <span>yael@kravitz-dev:~/portfolio — zsh</span>
+                        </div>
+                        <span class="text-[11px] font-mono-code text-emerald-400">● READY</span>
+                    </div>
+
+                    <!-- Terminal Body -->
+                    <div class="p-7 md:p-10 space-y-5">
+                        <div dir="ltr" class="font-mono-code text-xs sm:text-sm text-cyan-400 flex items-center gap-2">
+                            <span class="text-emerald-400">➜</span>
+                            <span class="text-purple-400">~/portfolio</span>
+                            <span class="text-gray-200">$ cat about_yael.md</span>
+                        </div>
+
+                        <h3 class="text-xl md:text-2xl font-bold text-white leading-snug" data-en="Hi, I'm Yael — a Software & AI Engineer focused on building clean, reliable, and verifiable code." data-he="היי, אני יעל — מהנדסת תוכנה ו-AI המתמקדת בבניית קוד נקי, יציב וניתן לאימות.">
+                            Hi, I'm Yael — a Software & AI Engineer focused on building clean, reliable, and verifiable code.
+                        </h3>
+
+                        <p class="text-gray-300 text-sm md:text-base leading-relaxed font-light"
+                           data-en="Graduating as a Software Practical Engineer, I specialize in developing AI-driven features, multi-agent workflows, and full-stack web & desktop applications across Python, .NET 8, Java, Angular, React, and Node.js."
+                           data-he="כהנדסאית תוכנה, אני מתמחה בפיתוח מערכות מבוססות AI, תהליכי סוכנים (Agents) ואפליקציות Full-Stack ודסקטופ ב-Python, .NET 8, Java, Angular, React ו-Node.js.">
+                            Graduating as a Software Practical Engineer, I specialize in developing AI-driven features, multi-agent workflows, and full-stack web & desktop applications across Python, .NET 8, Java, Angular, React, and Node.js.
+                        </p>
+
+                        <p class="text-gray-300 text-sm md:text-base leading-relaxed font-light"
+                           data-en="My engineering approach comes down to one principle: precision. Whether I'm building an AI agent pipeline or a backend API, I pair modern LLM capabilities with deterministic code guardrails and clean architecture—so the system stays predictable, testable, and bug-free. Backed by a foundation in systems programming and financial data accuracy, I ramp up fast on complex codebases and take full ownership of every feature I ship."
+                           data-he="הגישה ההנדסית שלי נשענת על עיקרון אחד: דיוק ואמינות. בין אם אני מפתחת רכיב AI ובין אם אני בונה שירות צד-שרת, אני משלבת יכולות מודלי שפה מתקדמות עם שומרי סף דטרמיניסטיים בקוד (Guardrails) וארכיטקטורה מסודרת — כך שהמערכת נשארת צפויה, נבדקת וללא הפתעות. בזכות הרקע שלי בתכנות מערכות ובדיוק בנתונים פיננסיים, אני נכנסת מהר לקוד מורכב ולוקחת אחריות מלאה על כל פיצ'ר מהתכנון ועד הפרודקשן.">
+                            My engineering approach comes down to one principle: precision. Whether I'm building an AI agent pipeline or a backend API, I pair modern LLM capabilities with deterministic code guardrails and clean architecture—so the system stays predictable, testable, and bug-free. Backed by a foundation in systems programming and financial data accuracy, I ramp up fast on complex codebases and take full ownership of every feature I ship.
+                        </p>
+
+                        <div dir="ltr" class="pt-4 border-t border-white/10 font-mono-code text-xs text-gray-400 flex flex-wrap items-center justify-between gap-2">
+                            <span><span class="text-emerald-400">✔</span> status: open_to_engineering_roles</span>
+                            <span class="text-cyan-300">stack: [AI, FullStack, Embedded] <span class="animate-pulse">▋</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Terminal Subsystem Cards Underneath -->
+                <div class="grid md:grid-cols-3 gap-5">
+                    <div class="terminal-side-module rounded-2xl p-6 border-t-4 border-t-purple-500 flex flex-col justify-between">
+                        <div>
+                            <div dir="ltr" class="flex items-center justify-between mb-3">
+                                <span class="font-mono-code text-xs text-purple-300 font-semibold">[01 // AI_GUARDRAILS]</span>
+                                <i class="fas fa-shield-alt text-purple-400"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-white mb-2" data-en="Reliable AI & Guardrails" data-he="AI אמין ומבוקר">Reliable AI & Guardrails</h4>
+                            <p class="text-sm text-gray-300 font-light leading-relaxed" data-en="Designing Multi-Agent workflows, RAG pipelines, and Tool-Calling agents paired with deterministic code validation to prevent hallucinations." data-he="בניית תהליכי Multi-Agent, מערכות RAG וסוכנים חכמים המשולבים עם בקרות קוד דטרמיניסטיות למניעת שגיאות והזיות.">
+                                Designing Multi-Agent workflows, RAG pipelines, and Tool-Calling agents paired with deterministic code validation to prevent hallucinations.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="terminal-side-module rounded-2xl p-6 border-t-4 border-t-cyan-400 flex flex-col justify-between">
+                        <div>
+                            <div dir="ltr" class="flex items-center justify-between mb-3">
+                                <span class="font-mono-code text-xs text-cyan-300 font-semibold">[02 // FULL_STACK]</span>
+                                <i class="fas fa-layer-group text-cyan-400"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-white mb-2" data-en="Clean Full-Stack Architecture" data-he="ארכיטקטורת Full-Stack נקייה">Clean Full-Stack Architecture</h4>
+                            <p class="text-sm text-gray-300 font-light leading-relaxed" data-en="Building maintainable REST APIs, typed frontends, and desktop tools using Python, .NET 8, Java, Angular, React, TypeScript, and Docker." data-he="פיתוח שירותי צד-שרת, ממשקי משתמש ואפליקציות דסקטופ בסטנדרט גבוה עם Python, .NET 8, Java, Angular, React, TypeScript ו-Docker.">
+                                Building maintainable REST APIs, typed frontends, and desktop tools using Python, .NET 8, Java, Angular, React, TypeScript, and Docker.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="terminal-side-module rounded-2xl p-6 border-t-4 border-t-blue-500 flex flex-col justify-between">
+                        <div>
+                            <div dir="ltr" class="flex items-center justify-between mb-3">
+                                <span class="font-mono-code text-xs text-blue-300 font-semibold">[03 // OWNERSHIP]</span>
+                                <i class="fas fa-bolt text-blue-400"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-white mb-2" data-en="Fast Onboarding & High Ownership" data-he="למידה מהירה ואחריות מלאה">Fast Onboarding & High Ownership</h4>
+                            <p class="text-sm text-gray-300 font-light leading-relaxed" data-en="Strong computer science & systems fundamentals combined with disciplined data accuracy—enabling rapid integration into existing teams and codebases." data-he="בסיס הנדסי חזק במדעי המחשב ובמערכות לצד דייקנות גבוהה בנתונים — המאפשרים השתלבות מהירה בצוות קיים והובלת משימות מקצה לקצה.">
+                                Strong computer science & systems fundamentals combined with disciplined data accuracy—enabling rapid integration into existing teams and codebases.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 px-6 max-w-7xl mx-auto z-10 relative">
+            <div class="text-center mb-12">
+                <div class="inline-block mb-4">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-3" data-en="Projects" data-he="פרויקטים">Projects</h2>
+                    <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
+                </div>
+                <p class="text-sm text-gray-300 mb-8 max-w-2xl mx-auto" data-en="Click on any project card to open its dedicated full-page technical documentation, architecture breakdown, folder structure, and setup commands." data-he="לחצו על כל פרויקט למעבר לעמוד הפרויקט המלא הכולל פירוט ארכיטקטוני מלא, רכיבי מערכת, מבנה קבצים והרצה.">
+                    Click on any project card to open its dedicated full-page technical documentation, architecture breakdown, folder structure, and setup commands.
+                </p>
+
+                <!-- Category Switcher -->
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <button class="filter-btn proj-filter active px-5 py-2.5 rounded-xl border border-white/15 text-sm font-bold cursor-pointer" data-filter="featured" data-en="Featured" data-he="פרויקטים נבחרים">
+                        Featured
+                    </button>
+                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="all" data-en="All Projects" data-he="כל הפרויקטים">
+                        All Projects
+                    </button>
+                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="ai" data-en="AI & Agents" data-he="בינה מלאכותית וסוכנים">
+                        AI & Agents
+                    </button>
+                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="fullstack" data-en="Full-Stack & Backend" data-he="Full-Stack וצד שרת">
+                        Full-Stack & Backend
+                    </button>
+                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="embedded" data-en="Embedded & Hardware" data-he="חומרה ומערכות משובצות">
+                        Embedded & Hardware
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8" id="projects-grid"></div>
+        </section>
+
+        <!-- Interactive Technologies Explorer -->
+        <section id="skills" class="py-20 px-6 max-w-6xl mx-auto z-10 relative">
+            <div class="text-center mb-12">
+                <div class="inline-block mb-4">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-3" data-en="Technologies & Engineering Stack" data-he="טכנולוגיות ומפרט הנדסי">Technologies & Engineering Stack</h2>
+                    <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
+                </div>
+                <p class="text-sm text-gray-300 max-w-2xl mx-auto" data-en="Filter by engineering domain or inspect the complete technical stack across AI, Full-Stack, Cloud, and Embedded Systems." data-he="סננו לפי תחום הנדסי או צפו במפרט הטכנולוגי המלא מתוך קורות החיים והפרויקטים.">
+                    Filter by engineering domain or inspect the complete technical stack across AI, Full-Stack, Cloud, and Embedded Systems.
+                </p>
+            </div>
+
+            <!-- Interactive Domain Tabs -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-8">
+                <button class="filter-btn tech-tab active px-4 py-2 rounded-xl border border-white/15 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="all" data-en="All Stack" data-he="כל הטכנולוגיות">
+                    All Stack
+                </button>
+                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="ai" data-en="AI, Agents & ML" data-he="בינה מלאכותית ולמידת מכונה">
+                    AI, Agents & ML
+                </button>
+                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="languages" data-en="Languages" data-he="שפות תכנות">
+                    Languages
+                </button>
+                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="web" data-en="Backend & Frontend" data-he="Full-Stack וצד שרת">
+                    Backend & Frontend
+                </button>
+                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="cloud" data-en="Cloud, Data & DevOps" data-he="ענן, מסדי נתונים וכלים">
+                    Cloud, Data & DevOps
+                </button>
+                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="embedded" data-en="Embedded, Chips & QA" data-he="שבבים, חומרה ובדיקות">
+                    Embedded, Chips & QA
+                </button>
+            </div>
+
+            <!-- Clean Unified Tech Container -->
+            <div class="terminal-window rounded-3xl p-6 md:p-9 space-y-6" id="tech-stack-container"></div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20 px-6 max-w-5xl mx-auto z-10 relative">
+            <div class="text-center mb-14">
+                <div class="inline-block">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-3" data-en="Education" data-he="השכלה">Education</h2>
+                    <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="relative border-l-2 border-cyan-500/40 ml-4 md:ml-8 space-y-10 pl-8">
+                <div class="relative glass-panel rounded-2xl p-7">
+                    <span class="absolute -left-[41px] top-7 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-slate-950"></span>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <h3 class="text-xl font-bold text-white" data-en="Software Practical Engineer — MAHAT Diploma" data-he="הנדסאית תוכנה — דיפלומת מה״ט">Software Practical Engineer — MAHAT Diploma</h3>
+                        <span class="font-mono-code text-xs px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">2024 – 2026</span>
+                    </div>
+                    <ul class="text-sm text-gray-300 font-light space-y-2 leading-relaxed list-disc list-inside">
+                        <li data-en="Kama-Tech Hardware & Chips Program Specialization: Chip Design, Embedded Systems (STM32, Arduino), UVM standard functional verification, electronics, and computer architecture."
+                            data-he="התמחות בתוכנית קמא-טק חומרה ושבבים: תכנון שבבים (Chip Design), מערכות משובצות (STM32, Arduino), וריפיקציה בתקן UVM, אלקטרוניקה וארכיטקטורת מחשבים.">
+                            Kama-Tech Hardware & Chips Program Specialization: Chip Design, Embedded Systems (STM32, Arduino), UVM standard functional verification, electronics, and computer architecture.
+                        </li>
+                        <li data-en="Engineering Core: Algorithms & Data Structures, Operating Systems (Multithreading, Synchronization, Virtual Memory), Cyber Security, System Analysis, and Vibe Coding methodology."
+                            data-he="ליבת הנדסה וטכנולוגיה: אלגוריתמים ומבני נתונים, מערכות הפעלה, פיתוח מאובטח (Cyber Security), ניתוח מערכות וחשיבה עסקית, תקשורת ורשתות ומתודולוגיית Vibe Coding.">
+                            Engineering Core: Algorithms & Data Structures, Operating Systems (Multithreading, Synchronization, Virtual Memory), Cyber Security, System Analysis, and Vibe Coding methodology.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="relative glass-panel rounded-2xl p-7">
+                    <span class="absolute -left-[41px] top-7 w-4 h-4 rounded-full bg-purple-400 ring-4 ring-slate-950"></span>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <h3 class="text-xl font-bold text-white" data-en="Accounting & Business Management" data-he="הנהלת חשבונות וניהול עסקי">Accounting & Business Management</h3>
+                        <span class="font-mono-code text-xs px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">2021 – 2024</span>
+                    </div>
+                    <p class="text-sm font-semibold text-purple-300 mb-3" data-en="Certificate from the Ministry of Education" data-he="תעודה מטעם משרד החינוך">Certificate from the Ministry of Education</p>
+                    <p class="text-sm text-gray-300 font-light leading-relaxed"
+                       data-en="Analytical precision and uncompromising accuracy in financial data management and logical system analysis—providing a distinct advantage in building reliable, zero-bug software."
+                       data-he="יכולות אנליטיות ודייקנות חסרת פשרות בניהול נתונים וניתוח מערכות לוגיות — יתרון משמעותי בכתיבת קוד אמין ומדויק.">
+                        Analytical precision and uncompromising accuracy in financial data management and logical system analysis—providing a distinct advantage in building reliable, zero-bug software.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Viewer Section -->
+        <section id="resume" class="py-20 px-6 max-w-5xl mx-auto z-10 relative">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+                <div class="inline-block">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-3" data-en="Resume" data-he="קורות חיים">Resume</h2>
+                    <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
+                </div>
+                <div class="flex gap-3">
+                    <a id="resume-fullscreen-link" href="Yael_Kravitz_CV_EN.pdf" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel hover:bg-white/15 font-semibold text-sm flex items-center gap-2">
+                        <i class="fas fa-external-link-alt text-cyan-400"></i>
+                        <span data-en="Open Fullscreen" data-he="פתיחה בחלון מלא">Open Fullscreen</span>
+                    </a>
+                    <a id="resume-download-link" href="Yael_Kravitz_CV_EN.pdf" download="Yael_Kravitz_CV_EN.pdf" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 font-bold text-sm flex items-center gap-2">
+                        <i class="fas fa-download text-cyan-400"></i>
+                        <span data-en="Download PDF" data-he="הורדת PDF">Download PDF</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-3 md:p-4 border border-white/15">
+                <iframe id="resume-iframe" src="Yael_Kravitz_CV_EN.pdf#view=FitH" class="w-full h-[780px] rounded-2xl bg-slate-900" title="Yael Kravitz Resume"></iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= DEDICATED FULL-PAGE PROJECT VIEW ================= -->
+    <section id="project-detail-page" class="hidden min-h-screen pt-28 pb-20 px-6 max-w-5xl mx-auto z-10 relative">
+        <!-- Top Breadcrumb & Back Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <button id="back-to-portfolio-btn" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel hover:bg-white/15 border border-white/15 text-sm font-bold flex items-center gap-2.5 cursor-pointer text-cyan-300">
+                <i class="fas fa-arrow-left"></i>
+                <span data-en="Back to All Projects" data-he="חזרה לכל הפרויקטים">Back to All Projects</span>
+            </button>
+            <div dir="ltr" class="flex items-center gap-2 text-xs font-mono-code text-gray-400 bg-white/5 px-3.5 py-1.5 rounded-lg border border-white/10">
+                <span>portfolio</span>
+                <span>/</span>
+                <span>projects</span>
+                <span>/</span>
+                <span id="pp-slug" class="text-cyan-300 font-semibold"></span>
+            </div>
+        </div>
+
+        <!-- Project Hero Header Banner -->
+        <div class="terminal-window rounded-3xl p-8 md:p-10 mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
+                <div class="flex items-center gap-3.5">
+                    <div id="pp-icon-box" class="w-12 h-12 rounded-xl border flex items-center justify-center text-2xl"></div>
+                    <div>
+                        <span id="pp-badge" class="text-xs font-mono-code font-bold text-cyan-400 uppercase tracking-wider"></span>
+                        <div dir="ltr" class="text-[11px] font-mono-code text-gray-400 mt-0.5">Documentation Source: README.md</div>
+                    </div>
+                </div>
+                <div id="pp-top-links" class="flex flex-wrap gap-3"></div>
+            </div>
+
+            <div class="inline-block mb-5">
+                <h1 id="pp-title" class="text-3xl md:text-5xl font-extrabold text-white mb-3"></h1>
+                <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
+            </div>
+
+            <p id="pp-overview" class="text-gray-200 text-base md:text-lg leading-relaxed font-light"></p>
+        </div>
+
+        <!-- Architecture & Engineering Sections (Zero Inner Scrolling) -->
+        <div class="mb-8">
+            <div class="inline-block mb-6">
+                <h2 class="text-2xl font-extrabold text-white mb-2" data-en="System Architecture & Core Modules" data-he="ארכיטקטורת מערכת ורכיבים מרכזיים">System Architecture & Core Modules</h2>
+                <div class="h-1 w-full bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full"></div>
+            </div>
+            <div id="pp-sections" class="space-y-6"></div>
+        </div>
+
+        <!-- Repository Structure & Quick Start (Zero Inner Scrolling - Full Clean Wrap) -->
+        <div class="grid lg:grid-cols-2 gap-6 mb-8">
+            <div id="pp-structure-wrap" class="terminal-window rounded-3xl overflow-hidden flex flex-col">
+                <div dir="ltr" class="px-5 py-3 bg-slate-900/95 border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-2 text-xs font-mono-code text-purple-300 font-bold">
+                        <i class="fas fa-folder-tree"></i>
+                        <span>repository_structure.tree</span>
+                    </div>
+                    <span class="text-[10px] font-mono-code text-gray-400">UTF-8</span>
+                </div>
+                <pre id="pp-structure" dir="ltr" class="p-5 font-mono-code text-xs text-cyan-200 leading-relaxed flex-1 whitespace-pre-wrap break-words"></pre>
+            </div>
+
+            <div id="pp-commands-wrap" class="terminal-window rounded-3xl overflow-hidden flex flex-col">
+                <div dir="ltr" class="px-5 py-3 bg-slate-900/95 border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-2 text-xs font-mono-code text-emerald-300 font-bold">
+                        <i class="fas fa-terminal"></i>
+                        <span>quick_start.sh</span>
+                    </div>
+                    <button id="copy-cmd-btn" class="text-[11px] font-mono-code px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-gray-200 cursor-pointer flex items-center gap-1.5">
+                        <i class="fas fa-copy"></i>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <pre id="pp-commands" dir="ltr" class="p-5 font-mono-code text-xs text-emerald-200 leading-relaxed flex-1 whitespace-pre-wrap break-words"></pre>
+            </div>
+        </div>
+
+        <!-- Tech Stack & Bottom Navigation -->
+        <div class="glass-panel rounded-3xl p-7 border border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <h3 class="text-xs font-mono-code uppercase tracking-wider text-blue-300 font-bold mb-3" data-en="Technologies & Tools Used" data-he="טכנולוגיות וכלים בפרויקט">Technologies & Tools Used</h3>
+                <div id="pp-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <button onclick="closeProjectPage()" class="btn-shimmer shrink-0 px-6 py-3 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 text-white font-bold text-sm flex items-center gap-2 cursor-pointer">
+                <i class="fas fa-arrow-left text-cyan-400"></i>
+                <span data-en="Back to Portfolio" data-he="חזרה לתיק העבודות">Back to Portfolio</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="py-16 px-6 border-t border-white/10 glass-panel mt-12 relative z-10">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <div class="inline-block">
+                <h2 class="text-2xl md:text-3xl font-extrabold mb-3" data-en="Let's Build Something Reliable Together" data-he="בואו נבנה יחד מערכות מדויקות ואמינות">Let's Build Something Reliable Together</h2>
+                <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
+            </div>
+            <p class="text-gray-300 text-sm md:text-base max-w-xl mx-auto"
+               data-en="Looking for a developer who brings engineering rigor, precision, and clean code? Let's connect and discuss how I can contribute to your team."
+               data-he="מחפשים מפתחת שמביאה שילוב של חשיבה הנדסית, דיוק וקוד נקי? אשמח לשוחח ולבחון חיבור לצוות שלכם.">
+                Looking for a developer who brings engineering rigor, precision, and clean code? Let's connect and discuss how I can contribute to your team.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+                <a href="mailto:y33144803@gmail.com" class="btn-shimmer px-6 py-3 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 font-bold text-sm flex items-center gap-2">
+                    <i class="fas fa-envelope text-cyan-400"></i>
+                    <span>y33144803@gmail.com</span>
+                </a>
+                <button id="copy-email-btn" class="btn-shimmer px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-sm flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-copy text-cyan-400"></i>
+                    <span id="copy-email-text" data-en="Copy Contact Info" data-he="העתק פרטי קשר">Copy Contact Info</span>
+                </button>
+                <a href="tel:0533144803" class="btn-shimmer px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-sm flex items-center gap-2">
+                    <i class="fas fa-phone text-purple-400"></i>
+                    <span>053-3144803</span>
+                </a>
+                <a href="https://github.com/y33144803-pixel" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-sm flex items-center gap-2">
+                    <i class="fab fa-github text-lg"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+            <div class="pt-6 border-t border-white/10 text-xs text-gray-400" data-en="© 2026 Yael Kravitz. All rights reserved." data-he="© 2026 יעל קרביץ. כל הזכויות שמורות.">
+                © 2026 Yael Kravitz. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive AI Recruiter & Engineering Agent -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <div id="ai-drawer" class="hidden mb-4 w-80 sm:w-[400px] glass-panel rounded-2xl border border-cyan-400/40 shadow-2xl overflow-hidden flex flex-col">
+            <div class="p-4 bg-gradient-to-r from-purple-700/95 via-blue-700/95 to-cyan-600/95 flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+                        <i class="fas fa-sparkles text-cyan-200"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm leading-tight" data-en="Yael's Engineering Copilot" data-he="הסוכן ההנדסי של יעל">Yael's Engineering Copilot</div>
+                        <div class="text-[10px] text-cyan-100 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <span data-en="Context-Aware • READMEs & CV" data-he="מחובר לקובצי ה-README ולקורות החיים">Context-Aware • READMEs & CV</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="close-ai" class="text-white/80 hover:text-white cursor-pointer p-1"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div id="ai-messages" class="p-4 space-y-3 h-72 overflow-y-auto text-xs sm:text-sm bg-slate-950/50">
+                <div class="p-3.5 rounded-2xl rounded-tl-none bg-white/10 border border-white/10 text-gray-200 leading-relaxed"
+                     data-en="Hi! I'm Yael's interactive portfolio agent. Ask me how she prevents AI hallucinations, dive into the README architecture of any featured project, or ask about her Full-Stack, Java, and Embedded stack."
+                     data-he="היי! אני הסוכן האינטראקטיבי של יעל. אפשר לשאול אותי איך היא מונעת הזיות ב-AI, לצלול לארכיטקטורה מתוך ה-README של כל פרויקט, או לשאול על הניסיון שלה ב-Full-Stack, Java ו-Embedded.">
+                    Hi! I'm Yael's interactive portfolio agent. Ask me how she prevents AI hallucinations, dive into the README architecture of any featured project, or ask about her Full-Stack, Java, and Embedded stack.
+                </div>
+            </div>
+
+            <div class="px-3 py-2.5 border-t border-white/10 flex flex-wrap gap-1.5 bg-slate-950/70">
+                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-500/30 transition cursor-pointer"
+                        data-topic="superpower" data-en="Why hire Yael?" data-he="למה לגייס את יעל?">
+                    Why hire Yael?
+                </button>
+                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-500/30 transition cursor-pointer"
+                        data-topic="guardrails" data-en="AI Guardrails" data-he="איך עובדים ה-Guardrails?">
+                    AI Guardrails
+                </button>
+                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-blue-500/20 hover:bg-blue-500/35 text-blue-200 border border-blue-500/30 transition cursor-pointer"
+                        data-topic="fullstack" data-en="Full-Stack & Java/C#" data-he="פרויקטי Full-Stack">
+                    Full-Stack & Java/C#
+                </button>
+                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-500/30 transition cursor-pointer"
+                        data-topic="embedded" data-en="Chips & RTOS" data-he="שבבים ו-RTOS">
+                    Chips & RTOS
+                </button>
+            </div>
+
+            <form id="ai-form" class="p-2.5 border-t border-white/10 bg-slate-950/90 flex gap-2">
+                <input id="ai-input" type="text" placeholder="Ask a technical or hiring question..." 
+                       data-placeholder-en="Ask a technical or hiring question..."
+                       data-placeholder-he="שאל שאלה טכנית או על ניסיון..."
+                       class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold hover:brightness-110 cursor-pointer">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <button id="toggle-ai" class="btn-shimmer flex items-center gap-2.5 px-5 py-3.5 rounded-full glass-panel border-cyan-400/50 hover:bg-cyan-500/15 shadow-2xl text-sm font-bold cursor-pointer">
+            <i class="fas fa-sparkles text-base text-cyan-400"></i>
+            <span data-en="Ask Yael's AI" data-he="שאל את ה-AI של יעל">Ask Yael's AI</span>
+        </button>
+    </div>
+
+    <script>
+        // --- Complete Technologies Dataset (Unified from All CVs + All Projects) ---
+        const techCategories = [
+            {
+                id: "ai",
+                title_en: "AI, Multi-Agent Systems & Machine Learning",
+                title_he: "בינה מלאכותית, מערכות סוכנים ולמידת מכונה",
+                icon: "fa-brain",
+                color: "purple",
+                items: [
+                    "Multi-Agent Orchestration", "LangChain", "LangGraph", "LlamaIndex",
+                    "RAG & Hybrid Search", "MCP (Model Context Protocol)", "FastMCP", "A2A Protocol",
+                    "Deterministic Code Guardrails", "Tool Calling & Function Execution",
+                    "Prompt & Context Engineering", "OpenAI SDK (GPT-4o / o3-mini)",
+                    "Google Gemini API", "Anthropic Claude SDK", "Cohere Embeddings",
+                    "Tavily AI Live Search", "Firecrawl Web Scraping", "ML.NET", "ONNX"
+                ]
+            },
+            {
+                id: "languages",
+                title_en: "Programming & Hardware Description Languages",
+                title_he: "שפות תכנות ותיאור חומרה",
+                icon: "fa-code",
+                color: "cyan",
+                items: [
+                    "Python", "C#", "Java", "TypeScript", "JavaScript (ES6+)",
+                    "C", "C++", "SQL", "SystemVerilog", "Assembly x86", "PHP", "Dart", "Bash / Shell"
+                ]
+            },
+            {
+                id: "web",
+                title_en: "Backend, Frontend & Desktop Frameworks",
+                title_he: "פיתוח Full-Stack, צד שרת ודסקטופ",
+                icon: "fa-layer-group",
+                color: "blue",
+                items: [
+                    ".NET 8 & ASP.NET Core", "Minimal API", "Entity Framework Core",
+                    "Node.js & Express", "FastAPI", "Angular 21 (Signals & Standalone)",
+                    "React 19", "RxJS", "Electron & electron-vite", "Flutter",
+                    "Streamlit", "Gradio", "RESTful APIs", "JWT & OAuth / RBAC",
+                    "HTML5", "CSS3 & SASS", "Angular Material", "Material UI (MUI)",
+                    "Bootstrap", "Zod Validation", "PDFKit", "Octokit", "fflate"
+                ]
+            },
+            {
+                id: "cloud",
+                title_en: "Cloud, Databases, Architecture & DevOps",
+                title_he: "ענן, מסדי נתונים, ארכיטקטורה ו-DevOps",
+                icon: "fa-cloud",
+                color: "indigo",
+                items: [
+                    "AWS (S3, Lambda, IAM, Containers)", "Docker & Docker Compose",
+                    "CI/CD & GitHub Actions", "Render Cloud", "PostgreSQL",
+                    "MySQL", "SQL Server", "SQLite (better-sqlite3)",
+                    "Pinecone & Vector Stores", "In-Memory Caching", "Microservices Architecture",
+                    "OOP & Design Patterns", "Vibe Coding Methodology", "Cyber Security",
+                    "Linux", "Git & GitHub", "Swagger / OpenAPI", "Postman", "Httpx"
+                ]
+            },
+            {
+                id: "embedded",
+                title_en: "Embedded Systems, Chip Verification & QA Automation",
+                title_he: "מערכות משובצות, אימות שבבים ובדיקות אוטומציה",
+                icon: "fa-microchip",
+                color: "emerald",
+                items: [
+                    "UVM Methodology", "SystemVerilog Assertions (SVA)", "Constrained Random Verification (CRV)",
+                    "ARM Cortex-M (STM32L152)", "Arduino", "FreeRTOS", "CMSIS-RTOS V2",
+                    "HAL & LL Drivers", "NVIC Interrupts", "Timers, ADC & PWM",
+                    "UART / USART / SPI / I2C", "Linker Scripts (.ld) & Memory Mapping",
+                    "Finite State Machines (FSM)", "STM32CubeIDE", "EDA Playground", "Wokwi",
+                    "Selenium WebDriver", "Appium", "Playwright", "JUnit 5", "Vitest", "Pytest", "Page Object Model (POM)"
+                ]
+            }
+        ];
+
+        const colorMap = {
+            purple: "text-purple-300 border-purple-500/30 bg-purple-500/15",
+            cyan: "text-cyan-300 border-cyan-500/30 bg-cyan-500/15",
+            blue: "text-blue-300 border-blue-500/30 bg-blue-500/15",
+            indigo: "text-indigo-300 border-indigo-500/30 bg-indigo-500/15",
+            emerald: "text-emerald-300 border-emerald-500/30 bg-emerald-500/15"
+        };
+
+        let activeTechCat = 'all';
+
+        function renderTechStack() {
+            const container = document.getElementById('tech-stack-container');
+            container.innerHTML = '';
+
+            const visibleCats = activeTechCat === 'all'
+                ? techCategories
+                : techCategories.filter(c => c.id === activeTechCat);
+
+            visibleCats.forEach((cat, idx) => {
+                const section = document.createElement('div');
+                section.className = idx > 0 ? 'pt-6 border-t border-white/10' : '';
+
+                const badgeStyle = colorMap[cat.color] || colorMap.cyan;
+
+                section.innerHTML = `
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg border flex items-center justify-center text-sm ${badgeStyle}">
+                            <i class="fas ${cat.icon}"></i>
+                        </div>
+                        <h3 class="text-base md:text-lg font-bold text-white">${cat[`title_${currentLang}`]}</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono-code text-xs">
+                        ${cat.items.map(skill => `
+                            <span class="tech-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 text-gray-200">
+                                ${skill}
+                            </span>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+        }
+
+        document.querySelectorAll('.tech-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeTechCat = btn.getAttribute('data-tech-cat');
+                document.querySelectorAll('.tech-tab').forEach(b => {
+                    if (b.getAttribute('data-tech-cat') === activeTechCat) {
+                        b.classList.add('active');
+                        b.classList.remove('bg-white/5', 'text-gray-300');
+                    } else {
+                        b.classList.remove('active');
+                        b.classList.add('bg-white/5', 'text-gray-300');
+                    }
+                });
+                renderTechStack();
+            });
+        });
+
+        // --- Projects Dataset (Strict Separation Between English & Hebrew Content) ---
+        const projectsData = [
+            {
+                id: "strauss_car_advisor",
+                featured: true,
+                categories: ["featured", "ai", "fullstack"],
+                icon: "fa-car-side",
+                accent: "purple",
+                badge_en: "Deterministic FinTech Chatbot",
+                badge_he: "יועץ רכב חכם ושכר נטו",
+                title_en: "Strauss Car Advisor",
+                title_he: "יועץ הרכב של שטראוס",
+                summary_en: "A conversational chatbot that answers employees' questions on what happens to their monthly net salary if they switch company cars, move to an electric vehicle, or waive a car—collecting data in conversation, verifying company policy eligibility, and computing current vs. alternative net pay.",
+                summary_he: "צ'אטבוט בעברית שעונה לעובדים על השאלה: מה יקרה לשכר הנטו שלי אם אחליף רכב חברה, אעבור לרכב חשמלי או אוותר על הרכב? הבוט אוסף את הנתונים בשיחה, בודק זכאות לפי מדיניות החברה, ומחשב את הנטו היום מול הנטו בחלופה.",
+                sections_en: [
+                    {
+                        heading: "Core Principle — Deterministic Calculation & Code Guardrails",
+                        items: [
+                            "Deterministic Math Engine: All net-pay calculations (2025 tax brackets, credit points, National Insurance, health tax, pension, study fund, +250 NIS net grossed-up electricity refund, large-family 50% gap track, and tax-authority usage value DB) run in deterministic Python code (backend/calc_engine.py)—never in the LLM.",
+                            "Numeric & Action Guards (backend/agent.py): Any amount displayed to the employee must originate from the user or a tool output; unverified numbers trigger automatic correction or fallback replacement, and claims like 'I sent a question to the rep' are allowed only if the tool actually executed.",
+                            "Zero Guessing & Escalation Guard: Missing data that the employee should know is escalated to a fleet representative only after the employee explicitly indicates they don't know; new-car copays default automatically from the company catalog without unnecessary escalation."
+                        ]
+                    },
+                    {
+                        heading: "Three Role-Based Views & Features",
+                        items: [
+                            "Employee Screen: Full-screen conversational bot, car selector, collapsible side cards ('Show Data' with exact source tags, 'Show Comparison' table, 'Show How It Was Calculated' line-by-line breakdown, and 'Rank All Alternatives' via best_alternatives), CSV export, and payslip attachment reading (Image/PDF via Gemini without storing the file).",
+                            "Fleet Representative Screen: Expandable open/answered escalation ticket cards; answers flow directly back into the employee's active conversation and resume calculation from that exact point, including optional internal notes visible only to the bot.",
+                            "Admin Screen: Read-only audit table of all conversations with filtering/sorting and view tracking, full user management (create/reset password with global session revocation/delete, encrypted user backup & restore), and 14-day analytics & response-time statistics."
+                        ]
+                    },
+                    {
+                        heading: "Agent Tools, Security & Production Resilience",
+                        items: [
+                            "11 Specialized Tools (backend/tool_specs.json): State updates, bilingual car search, eligibility & budget validation, usage value lookup, net salary calculation, preview_difference before full pension data is entered, best_alternatives ranking, scenario reset, and rep escalation.",
+                            "Security & Reliability: Scrypt password hashing, hashed session tokens verified per run, login rate limiting, conversation ownership checks, background turn queue (backend/turns.py) so UI clicks never interrupt active generation, and gender-adapted phrasing (backend/gender.py)."
+                        ]
+                    }
+                ],
+                sections_he: [
+                    {
+                        heading: "עיקרון מרכזי — חישוב דטרמיניסטי ושומרי סף בקוד",
+                        items: [
+                            "מנוע חישוב דטרמיניסטי (backend/calc_engine.py): כל חישובי הנטו (מדרגות מס 2025, נקודות זיכוי, ביטוח לאומי, בריאות, פנסיה, קרן השתלמות, החזר חשמל מגולם +250 ₪ נטו, מסלול ברוכת ילדים 50% מהפער ומאגר שווי שימוש רשמי) מבוצעים בקוד דטרמיניסטי ולא במודל השפה.",
+                            "שומר מספרים ושומר פעולות (backend/agent.py): כל סכום שמוצג לעובד חייב להגיע מהעובד או מתוצאת כלי; סכום שלא אומת גורם לתיקון או החלפת תשובה, וטענה כמו 'שלחתי שאלה לנציג' מתקבלת רק אם הכלי באמת רץ.",
+                            "אפס ניחושים ופנייה מבוקרת לנציג: על נתון שהעובד אמור לדעת, הכלי בודק שבהודעות האחרונות הוא אכן ציין שאינו יודע לפני פנייה לנציג; השתתפות ברכב חדש נלקחת אוטומטית מהקטלוג ללא שאלות מיותרות."
+                        ]
+                    },
+                    {
+                        heading: "שלושה מסכי תפקידים ויכולות מערכת",
+                        items: [
+                            "מסך עובד: שיחה עם הבוט, בורר רכבים וכרטיס צדדי נפתח עם 3 חלקים ('הצג נתונים' עם תגית מקור ליד כל שדה, 'הצג השוואה' ו-'הצג איך חושב' שורה אחר שורה), דירוג כל החלופות לפי נטו (best_alternatives), ייצוא CSV, וקריאת תלוש שכר מצורף (תמונה/PDF עם כרטיס אישור ודאות).",
+                            "מסך נציג תחבורה: כרטיסי שאלות פתוחות ונענות עם מונים; תשובת הנציג חוזרת לשיחה והחישוב ממשיך מאותה נקודה, כולל אפשרות להערה פנימית לבוט בלבד.",
+                            "מסך מנהל: צפייה בכל השיחות עם סינון ומעקב צפייה, ניהול משתמשים (הוספה, איפוס סיסמה המנתק מכל המכשירים, מחיקה, גיבוי ושחזור מוצפן), ולשונית סטטיסטיקות וזמני מענה."
+                        ]
+                    },
+                    {
+                        heading: "כלים, אבטחה ותשתית",
+                        items: [
+                            "11 כלים ייעודיים (backend/tool_specs.json): עדכון נתונים, חיפוש רכב בעברית ובאנגלית, בדיקת זכאות ותקציב, שווי שימוש, חישוב נטו, הפרש משוער (preview_difference), דירוג חלופות והצעת איפוס תרחיש.",
+                            "אבטחה ויציבות: גיבוב סיסמאות (scrypt), אסימונים מגובבים, הגבלת ניסיונות כניסה, תור שיחה ברקע (backend/turns.py) שאינו נקטע בלחיצות מסך, והתאמת פנייה לפי מין המשתמש (backend/gender.py)."
+                        ]
+                    }
+                ],
+                structure: `data/
+  └── rules_config.json         # Single source of truth for policy & tax rules
+backend/
+  ├── calc_engine.py            # Deterministic net salary, tax & electricity refund engine
+  ├── eligibility.py            # Eligibility, budget, large-family & waiver rules
+  ├── usage_value_db.py         # Tax authority vehicle usage value database
+  ├── agent.py / agent_tools.py # Agent loop, fallback models, guards & 11 tools
+  ├── payslip.py                # Payslip OCR & verification via Gemini
+  └── auth.py / db.py           # Scrypt hashing, sessions, SQLite / Postgres
+frontend/
+  └── views/                    # Streamlit views (employee, representative, admin, account)
+scripts/                        # eval_agent.py, eval_payslips.py, load_test.py`,
+                commands: `pip install -r requirements.txt
+cp .env.example .env        # Set GOOGLE_API_KEY and AUTH_USERS
+streamlit run frontend/app.py
+
+# Or run with Docker:
+docker compose up --build`,
+                tags: ["Python 3.12", "Google Gemini API", "Streamlit", "Deterministic Engine", "SQLite / PostgreSQL", "Docker", "Pytest"],
+                links: [
+                    { label_en: "Live App", label_he: "האתר החי", url: "https://strauss-car-advisor.onrender.com", icon: "fa-external-link-alt", primary: true },
+                    { label_en: "Demo Video", label_he: "סרטון הדגמה", url: "https://drive.google.com/file/d/1nJq1jaLSwzuPKRKT-WLpFrbF9dJyMZVR/view?usp=sharing", icon: "fa-play-circle", primary: false },
+                    { label_en: "GitHub", label_he: "GitHub", url: "https://github.com/y33144803-pixel/strauss_car_advisor", icon: "fab fa-github", primary: false }
+                ]
+            },
+            {
+                id: "geopulse",
+                featured: true,
+                categories: ["featured", "ai"],
+                icon: "fa-shield-alt",
+                accent: "blue",
+                badge_en: "Generative Engine Optimization (GEO)",
+                badge_he: "מנוע סוכני AI לאופטימיזציית נראות מותג",
+                title_en: "GEO Strategy Engine 2026",
+                title_he: "GEO Strategy Engine 2026 — מנוע אסטרטגיה ונראות",
+                summary_en: "A strategic analysis engine that examines how AI models (ChatGPT and similar) perceive a given insurance brand across 12 categories (car insurance, travel insurance, home insurance, customer service, etc.) and generates a strategic action plan to improve visibility and authority (GEO).",
+                summary_he: "מנוע אנליזה אסטרטגי הבוחן כיצד מודלי שפה (ChatGPT ודומיו) תופסים מותג ביטוח על פני 12 קטגוריות (ביטוח רכב, נסיעות, דירה, שירות לקוחות ועוד), ומפיק תוכנית פעולה אסטרטגית לשיפור הנראות והסמכות במנועי AI.",
+                sections_en: [
+                    {
+                        heading: "4 Sequential AI Agents Pipeline",
+                        items: [
+                            "1. Generator: Produces 3 authentic research questions that a real customer would ask in the selected insurance category.",
+                            "2. Target: Simulates an end user and checks what ChatGPT (GPT-4o) actually answers regarding the brand.",
+                            "3. Attacker: Aggressively probes the answer across multi-round investigation to expose strategic gaps, missing authority signals, and weaknesses.",
+                            "4. Judge: Analyzes the entire multi-agent conversation and produces a 1-10 visibility score (current vs. predicted), key vulnerabilities, a technical GEO & content action plan, and an ROI impact assessment."
+                        ]
+                    },
+                    {
+                        heading: "Live Fact Verification & Interactive Streamlit UI",
+                        items: [
+                            "Tavily Live Web Search Integration: Optional live web search step (TAVILY_API_KEY) cross-checks claims to tag verified sources & facts as trusted, current, or hallucination risks.",
+                            "Real-Time Investigation Dashboard: Select from 12 predefined insurance categories, define a custom strategic focus, monitor real-time scan progress, and toggle full raw conversation transcripts (debug mode).",
+                            "CLI & Full 2026 Audit Mode: Includes standalone command-line execution (python engine.py -> test_run.json) and a full 12-category sequential audit mode outputting full_audit_2026.json."
+                        ]
+                    }
+                ],
+                sections_he: [
+                    {
+                        heading: "ארכיטקטורת 4 סוכני AI הפועלים ברצף",
+                        items: [
+                            "1. Generator: מייצר 3 שאלות מחקר אותנטיות שלקוח אמיתי היה שואל בקטגוריית הביטוח שנבחרה.",
+                            "2. Target: מדמה משתמש קצה ובודק מה מודל השפה (GPT-4o) עונה בפועל לגבי המותג.",
+                            "3. Attacker: חוקר לעומק ובאופן ביקורתי את התשובה (עד 3 סבבי חקירה לשאלה) כדי לחשוף פערים, חולשות והיעדר מקורות סמכות.",
+                            "4. Judge: מנתח את השיחה המלאה ומפיק ציון נראות 1–10 (נוכחי מול חזוי), נקודות תורפה מרכזיות, תוכנית פעולה טכנית (GEO) ושיווקית, והערכת אימפקט (ROI)."
+                        ]
+                    },
+                    {
+                        heading: "אימות עובדות חי וממשק חקירה ב-Streamlit",
+                        items: [
+                            "אימות מול הרשת בזמן אמת (Tavily API): הצלבת ממצאים מול חיפוש חי ברשת לסיווג מקורות מאומתים מול סיכוני הזיות (Hallucination Risk).",
+                            "דשבורד חקירה אינטראקטיבי: בחירה מתוך 12 קטגוריות ביטוח, הגדרת מיקוד אסטרטגי חופשי, מעקב בזמן אמת אחר התקדמות הסריקה, ומצב Debug להצגת התמליל המלא בין הסוכנים.",
+                            "הרצת CLI וסריקה מלאה: תמיכה בהרצה ישירה מהטרמינל (test_run.json) וכן במצב סריקה אוטומטית מלאה על כל 12 הקטגוריות (full_audit_2026.json)."
+                        ]
+                    }
+                ],
+                structure: `GEOPulse/
+├── app.py          # Streamlit interactive dashboard & transcript debug viewer
+├── engine.py       # 4-Agent analysis engine, Tavily verification & JSON audit export
+├── .env            # OPENAI_API_KEY & optional TAVILY_API_KEY
+└── README.md`,
+                commands: `pip install streamlit python-dotenv httpx llama-index-llms-openai llama-index-llms-cohere
+
+# Launch interactive dashboard:
+streamlit run app.py
+
+# Run standalone CLI check:
+python engine.py`,
+                tags: ["Python 3.10+", "LlamaIndex", "OpenAI (GPT-4o / o3-mini)", "Tavily API", "Streamlit", "Httpx", "Multi-Agent"],
+                links: [
+                    { label_en: "GitHub", label_he: "GitHub", url: "https://github.com/y33144803-pixel/GEOPulse", icon: "fab fa-github", primary: true }
+                ]
+            },
+            {
+                id: "skills_agent",
+                featured: true,
+                categories: ["featured", "ai", "fullstack"],
+                icon: "fa-desktop",
+                accent: "cyan",
+                badge_en: "Windows Desktop AI Agent",
+                badge_he: "סוכן דסקטופ לניהול קבצים ב-Electron",
+                title_en: "File Browser Agent — Skills Extension",
+                title_he: "File Browser Agent — סוכן קבצים עם Agent Skills",
+                summary_en: "A Windows desktop app (Electron) that works like a file browser with an integrated chat panel connected as an agent to the local file system, capable of reading, listing, and inspecting files while dynamically loading procedural Agent Skills.",
+                summary_he: "אפליקציית שולחן עבודה ל-Windows (Electron) הפועלת כסייר קבצים עם פאנל צ'אט המחובר כסוכן למערכת הקבצים המקומית, עם יכולת קריאה, סריקה וטעינה דינמית של Agent Skills.",
+                sections_en: [
+                    {
+                        heading: "Dynamic Agent Skills Architecture (Tool Calling)",
+                        items: [
+                            "SkillsStore Discovery: Scans the /skills folder at the project root (and extracts zipped skills via fflate) to discover procedural SKILL.md subfolders such as /skills/file-summarizer/SKILL.md.",
+                            "On-Demand Context Loading via activate_skill: Exposes available skill metadata to the Anthropic model via Tool Calling; whenever a user task matches a skill's description, the agent invokes activate_skill to inject the full SKILL.md instructions into the active conversation context.",
+                            "Local File System Agent Loop: Empowered by @anthropic-ai/sdk to list directories, read file contents, and execute skill-guided workflows directly on Windows."
+                        ]
+                    },
+                    {
+                        heading: "Clean Electron Process Separation",
+                        items: [
+                            "Main Process (src/main/): Handles native OS IPC channels, fs-service filesystem operations, the Anthropic agent execution loop, and SkillsStore management.",
+                            "Preload Layer (src/preload/): Securely exposes typed APIs to the UI via Electron contextBridge.",
+                            "Renderer Process (src/renderer/): Responsive React 19 + TypeScript interface built with electron-vite, supporting interactive API key onboarding on first launch or via .env."
+                        ]
+                    }
+                ],
+                sections_he: [
+                    {
+                        heading: "ארכיטקטורת Agent Skills דינמית (Tool Calling)",
+                        items: [
+                            "גילוי וטעינה עם SkillsStore: סורק את תיקיית /skills בשורש הפרויקט (כולל חילוץ קובצי ZIP באמצעות fflate) לאיתור תיקיות משנה המכילות קובצי הנחיות SKILL.md.",
+                            "הזרקת הקשר לפי דרישה (activate_skill): חושף למודל השפה את רשימת היכולות הזמינות דרך Tool Calling; כאשר משימה תואמת לתיאור של Skill, הסוכן מפעיל את הכלי activate_skill וטוען את ההנחיות המלאות להקשר השיחה.",
+                            "לולאת סוכן מול מערכת הקבצים: מבוססת @anthropic-ai/sdk לקריאת קבצים, סריקת תיקיות וביצוע משימות מורכבות על גבי מערכת הקבצים המקומית ב-Windows."
+                        ]
+                    },
+                    {
+                        heading: "הפרדת תהליכים נקייה ב-Electron",
+                        items: [
+                            "Main Process (src/main/): מנהל ערוצי IPC, שירותי קבצים (fs-service), לולאת הסוכן ומנוע ה-SkillsStore.",
+                            "שכבת Preload (src/preload/): חושפת ממשק מאובטח לממשק המשתמש באמצעות contextBridge.",
+                            "Renderer Process (src/renderer/): ממשק משתמש ב-React 19 ו-TypeScript הבנוי עם electron-vite, כולל הזנת מפתח API בהפעלה ראשונה או דרך קובץ .env."
+                        ]
+                    }
+                ],
+                structure: `src/
+├── main/           # Main process: IPC, fs-service, agent loop, skills-store
+├── preload/        # contextBridge secure IPC bridge
+└── renderer/       # React 19 + TypeScript file browser & chat UI
+skills/
+└── file-summarizer/
+    └── SKILL.md    # Custom procedural Agent Skills`,
+                commands: `npm i
+node node_modules/electron/install.js
+npm run dev`,
+                tags: ["Electron", "electron-vite", "React 19", "TypeScript", "@anthropic-ai/sdk", "Tool Calling", "fflate"],
+                links: [
+                    { label_en: "GitHub", label_he: "GitHub", url: "https://github.com/y33144803-pixel/skills", icon: "fab fa-github", primary: true }
+                ]
+            },
+            {
+                id: "teamtask",
+                featured: true,
+                categories: ["featured", "fullstack"],
+                icon: "fa-tasks",
+                accent: "indigo",
+                badge_en: "Full-Stack Web Application",
+                badge_he: "מערכת ניהול משימות צוותית",
+                title_en: "TeamTasks",
+                title_he: "מערכת ניהול משימות צוותית (TeamTasks)",
+                summary_en: "A full-stack team task management application featuring an Angular 21 + Angular Material frontend paired with a Node.js / Express / SQLite REST API with JWT authentication and unified Render deployment.",
+                summary_he: "אפליקציית Full-Stack לניהול צוותים, פרויקטים ומשימות עם צד לקוח ב-Angular 21 ו-Angular Material לצד שרת REST API ב-Node.js, Express ו-SQLite עם אימות JWT.",
+                sections_en: [
+                    {
+                        heading: "End-to-End Application Features",
+                        items: [
+                            "Authentication & Session Persistence: User registration and login secured with JWT and bcryptjs password hashing, maintaining sessions in localStorage with route Auth Guards.",
+                            "Teams & Projects Hierarchy: Create and delete teams, manage team members, and organize multiple projects inside each team.",
+                            "Rich Task Workflows & Collaboration: Full task lifecycle with statuses (todo / in_progress / done), priority levels, assignee selection, due dates, inline editing, and task comments, backed by a global loading indicator and centralized error handling."
+                        ]
+                    },
+                    {
+                        heading: "Modern Frontend & Backend Engineering",
+                        items: [
+                            "Angular 21 Frontend (team-tasks): Built with Standalone Components, reactive Signals, Angular's new control flow syntax, RxJS, Angular Material, functional HTTP interceptors, lazy-loaded routes, and Vitest unit tests.",
+                            "Node.js & Express API (WolfTasksServer): REST API backed by better-sqlite3, hardened with Helmet and CORS, includes database seed scripts for demo accounts, and serves the compiled Angular frontend under unified Render deployment (render.yaml)."
+                        ]
+                    }
+                ],
+                sections_he: [
+                    {
+                        heading: "יכולות המערכת מקצה לקצה",
+                        items: [
+                            "אימות ואבטחת משתמשים: הרשמה והתחברות מבוססות JWT והצפנת סיסמאות bcryptjs, שמירת סשן ב-localStorage והגנת נתיבים באמצעות Auth Guard.",
+                            "ניהול צוותים ופרויקטים: יצירה ומחיקה של צוותים, ניהול חברי צוות וארגון פרויקטים תחת כל צוות.",
+                            "ניהול משימות ותגובות: ניהול סטטוסים (todo / in_progress / done), רמות עדיפות, הקצאת אחראים, תאריכי יעד, עריכה מקוונת ותגובות לכל משימה, בליווי חיווי טעינה גלובלי וטיפול מרכזי בשגיאות."
+                        ]
+                    },
+                    {
+                        heading: "ארכיטקטורת Frontend ו-Backend",
+                        items: [
+                            "צד לקוח ב-Angular 21 (team-tasks): שימוש ב-Standalone Components, ניהול מצב ריאקטיבי עם Signals, תחביר Control Flow החדש, RxJS, Angular Material, HTTP Interceptors פונקציונליים, Lazy Loading ובדיקות יחידה ב-Vitest.",
+                            "צד שרת ב-Node.js ו-Express (WolfTasksServer): שרת REST API מול מסד נתונים better-sqlite3 עם אבטחת Helmet ו-CORS, סקריפט Seed לנתוני דמו, והגשה אחודה של ה-Frontend וה-API."
+                        ]
+                    }
+                ],
+                structure: `TeamTask/
+├── team-tasks/        # Frontend: Angular 21 + Angular Material + Signals + Vitest
+├── WolfTasksServer/   # Backend: Node.js + Express + better-sqlite3 + JWT
+└── render.yaml        # Unified Render deployment configuration`,
+                commands: `# 1. Start Backend (WolfTasksServer)
+cd WolfTasksServer && cp .env.example .env && npm install
+npm run seed && npm start
+
+# 2. Start Frontend (team-tasks)
+cd team-tasks && npm install && npm start
+npm test`,
+                tags: ["Angular 21", "Signals", "RxJS", "Angular Material", "Node.js", "Express", "better-sqlite3", "JWT", "Vitest"],
+                links: [
+                    { label_en: "GitHub", label_he: "GitHub", url: "https://github.com/y33144803-pixel/TeamTask", icon: "fab fa-github", primary: true }
+                ]
+            }
+        ];
+
+        // --- Dynamic Role-Based & Language-Aware Resume Mapping (8 CVs: AI, FS, Embedded, Default x EN/HE) ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const roleParam = (urlParams.get('role') || 'default').toLowerCase();
+
+        const roleConfigs = {
+            default: {
+                filter: "featured",
+                pdf_en: "Yael_Kravitz_CV_EN.pdf",
+                pdf_he: "Yael_Kravitz_CV_HE.pdf"
+            },
+            ai: {
+                badge_en: "AI & Multi-Agent Systems Engineer",
+                badge_he: "מהנדסת AI ומערכות סוכנים",
+                headline_en: "Building Production AI Agents With Deterministic Precision.",
+                headline_he: "בונה סוכני AI אמינים עם דיוק הנדסי דטרמיניסטי.",
+                filter: "ai",
+                pdf_en: "Yael_Kravitz_AI_EN.pdf",
+                pdf_he: "Yael_Kravitz_AI_HE.pdf"
+            },
+            fullstack: {
+                badge_en: "Full-Stack & AI Software Engineer",
+                badge_he: "מפתחת Full-Stack ובינה מלאכותית",
+                headline_en: "End-to-End Web, Desktop & Cloud Architecture.",
+                headline_he: "ארכיטקטורת Web, דסקטופ וענן מקצה לקצה.",
+                filter: "fullstack",
+                pdf_en: "Yael_Kravitz_FS_EN.pdf",
+                pdf_he: "Yael_Kravitz_FS_HE.pdf"
+            },
+            fs: {
+                badge_en: "Full-Stack & AI Software Engineer",
+                badge_he: "מפתחת Full-Stack ובינה מלאכותית",
+                headline_en: "End-to-End Web, Desktop & Cloud Architecture.",
+                headline_he: "ארכיטקטורת Web, דסקטופ וענן מקצה לקצה.",
+                filter: "fullstack",
+                pdf_en: "Yael_Kravitz_FS_EN.pdf",
+                pdf_he: "Yael_Kravitz_FS_HE.pdf"
+            },
+            embedded: {
+                badge_en: "Hardware Verification & Embedded Systems Engineer",
+                badge_he: "מהנדסת אימות שבבים ומערכות משובצות",
+                headline_en: "Root-Level Firmware, Real-Time RTOS & UVM Verification.",
+                headline_he: "קושחת זמן אמת, מערכות משובצות ואימות שבבים ב-UVM.",
+                filter: "all",
+                pdf_en: "Yael_Kravitz_Embedded_EN.pdf",
+                pdf_he: "Yael_Kravitz_Embedded_HE.pdf"
+            }
+        };
+
+        const activeRoleCfg = roleConfigs[roleParam] || roleConfigs.default;
+
+        let currentLang = 'en';
+        let activeFilter = activeRoleCfg.filter;
+        let currentOpenProjectId = null;
+
+        function updateResumeForRoleAndLang() {
+            const pdfFile = activeRoleCfg[`pdf_${currentLang}`] || (currentLang === 'en' ? 'Yael_Kravitz_CV_EN.pdf' : 'Yael_Kravitz_CV_HE.pdf');
+            document.getElementById('resume-iframe').src = `${pdfFile}#view=FitH`;
+            document.getElementById('resume-fullscreen-link').href = pdfFile;
+            document.getElementById('resume-download-link').href = pdfFile;
+            document.getElementById('resume-download-link').download = pdfFile;
+        }
+
+        const projectsGrid = document.getElementById('projects-grid');
+        const mainPortfolioView = document.getElementById('main-portfolio-view');
+        const projectDetailPage = document.getElementById('project-detail-page');
+        const backToPortfolioBtn = document.getElementById('back-to-portfolio-btn');
+
+        const accentColors = {
+            purple: "bg-purple-500/20 border-purple-400/30 text-purple-300",
+            blue: "bg-blue-500/20 border-blue-400/30 text-blue-300",
+            cyan: "bg-cyan-500/20 border-cyan-400/30 text-cyan-300",
+            indigo: "bg-indigo-500/20 border-indigo-400/30 text-indigo-300"
+        };
+
+        // --- Dedicated Full-Page Project View Logic ---
+        function openProjectPage(project, pushHash = true) {
+            currentOpenProjectId = project.id;
+
+            const iconBox = document.getElementById('pp-icon-box');
+            iconBox.className = `w-12 h-12 rounded-xl border flex items-center justify-center text-2xl ${accentColors[project.accent] || accentColors.cyan}`;
+            iconBox.innerHTML = `<i class="fas ${project.icon}"></i>`;
+
+            document.getElementById('pp-slug').textContent = project.id;
+            document.getElementById('pp-badge').textContent = project[`badge_${currentLang}`];
+            document.getElementById('pp-title').textContent = project[`title_${currentLang}`];
+            document.getElementById('pp-overview').textContent = project[`summary_${currentLang}`];
+
+            const topLinksWrap = document.getElementById('pp-top-links');
+            topLinksWrap.innerHTML = project.links.map(l => `
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="${l.primary
+                    ? 'btn-shimmer px-5 py-2.5 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 text-white font-bold text-xs flex items-center gap-2'
+                    : 'btn-shimmer px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-gray-200 font-semibold text-xs flex items-center gap-2'}">
+                    <i class="${l.icon.startsWith('fab') ? l.icon : 'fas ' + l.icon} text-cyan-400"></i>
+                    <span>${l[`label_${currentLang}`]}</span>
+                </a>
+            `).join('');
+
+            const sectionsContainer = document.getElementById('pp-sections');
+            sectionsContainer.innerHTML = '';
+            project[`sections_${currentLang}`].forEach((sec, sIdx) => {
+                const block = document.createElement('div');
+                block.className = 'glass-panel rounded-3xl p-7 md:p-8 border border-white/10 space-y-4';
+                
+                const heading = document.createElement('h3');
+                heading.className = 'text-lg md:text-xl font-bold text-white flex items-center gap-3 pb-3 border-b border-white/10';
+                heading.innerHTML = `<span class="font-mono-code text-xs px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">0${sIdx + 1}</span><span>${sec.heading}</span>`;
+                block.appendChild(heading);
+
+                const ul = document.createElement('ul');
+                ul.className = 'grid gap-3 text-sm md:text-base text-gray-300 leading-relaxed font-light';
+                sec.items.forEach(itemText => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-start gap-3 p-4 rounded-2xl bg-slate-950/60 border border-white/5';
+                    const colonIdx = itemText.indexOf(':');
+                    if (colonIdx > 0 && colonIdx < 65) {
+                        const boldPart = itemText.slice(0, colonIdx + 1);
+                        const restPart = itemText.slice(colonIdx + 1);
+                        li.innerHTML = `<i class="fas fa-check-circle text-cyan-400 mt-1 text-sm shrink-0"></i><span><strong class="text-white font-semibold">${boldPart}</strong>${restPart}</span>`;
+                    } else {
+                        li.innerHTML = `<i class="fas fa-check-circle text-cyan-400 mt-1 text-sm shrink-0"></i><span>${itemText}</span>`;
+                    }
+                    ul.appendChild(li);
+                });
+                block.appendChild(ul);
+                sectionsContainer.appendChild(block);
+            });
+
+            document.getElementById('pp-structure').textContent = project.structure || '';
+            document.getElementById('pp-commands').textContent = project.commands || '';
+
+            const tagsWrap = document.getElementById('pp-tags');
+            tagsWrap.innerHTML = '';
+            project.tags.forEach(t => {
+                const span = document.createElement('span');
+                span.className = 'text-xs font-mono-code px-3 py-1.5 rounded-lg bg-slate-900/90 text-gray-200 border border-white/15';
+                span.textContent = t;
+                tagsWrap.appendChild(span);
+            });
+
+            mainPortfolioView.classList.add('hidden');
+            projectDetailPage.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pushHash) {
+                history.pushState({ projectId: project.id }, '', `#project/${project.id}`);
+            }
+        }
+
+        // Copy quick start commands button
+        document.getElementById('copy-cmd-btn').addEventListener('click', () => {
+            const cmdText = document.getElementById('pp-commands').textContent;
+            navigator.clipboard.writeText(cmdText);
+            const btn = document.getElementById('copy-cmd-btn');
+            btn.innerHTML = '<i class="fas fa-check text-emerald-400"></i><span>Copied</span>';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+            }, 1800);
+        });
+
+        function closeProjectPage(scrollToProjects = true, pushHash = true) {
+            currentOpenProjectId = null;
+            projectDetailPage.classList.add('hidden');
+            mainPortfolioView.classList.remove('hidden');
+
+            if (pushHash) {
+                history.pushState(null, '', '#projects');
+            }
+            if (scrollToProjects) {
+                const projSec = document.getElementById('projects');
+                if (projSec) projSec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        backToPortfolioBtn.addEventListener('click', () => closeProjectPage(true, true));
+
+        // Top nav links return from project page to portfolio section cleanly
+        document.querySelectorAll('.portfolio-nav, #brand-logo').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (currentOpenProjectId) {
+                    const targetHash = link.getAttribute('href');
+                    closeProjectPage(false, false);
+                    if (targetHash && targetHash.startsWith('#') && targetHash.length > 1) {
+                        const targetEl = document.querySelector(targetHash);
+                        if (targetEl) {
+                            setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth' }), 30);
+                        }
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Browser back/forward button support
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash;
+            if (hash.startsWith('#project/')) {
+                const pid = hash.replace('#project/', '');
+                const found = projectsData.find(p => p.id === pid);
+                if (found) {
+                    openProjectPage(found, false);
+                    return;
+                }
+            }
+            if (currentOpenProjectId) {
+                closeProjectPage(false, false);
+            }
+        });
+
+        function renderProjects() {
+            projectsGrid.innerHTML = '';
+            const filtered = projectsData.filter(p => activeFilter === 'all' || p.categories.includes(activeFilter));
+
+            filtered.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'tilt-card glass-panel rounded-2xl p-7 flex flex-col justify-between';
+
+                const iconStyle = accentColors[project.accent] || accentColors.cyan;
+                const firstHighlights = project[`sections_${currentLang}`][0].items.slice(0, 2);
+
+                const linksHtml = project.links.map(l => `
+                    <a href="${l.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="nav-link text-sm font-semibold ${l.primary ? 'text-cyan-300' : 'text-gray-300'} flex items-center gap-1.5">
+                        <i class="${l.icon.startsWith('fab') ? l.icon : 'fas ' + l.icon}"></i>
+                        <span>${l[`label_${currentLang}`]}</span>
+                    </a>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="card-spotlight"></div>
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-12 h-12 rounded-xl border flex items-center justify-center text-2xl shrink-0 ${iconStyle}">
+                                <i class="fas ${project.icon}"></i>
+                            </div>
+                            <span class="text-xs font-bold text-cyan-400 tracking-wider uppercase">${project[`badge_${currentLang}`]}</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">${project[`title_${currentLang}`]}</h3>
+                        <p class="text-gray-300 text-sm font-light mb-4 leading-relaxed">${project[`summary_${currentLang}`]}</p>
+                        <ul class="text-xs text-gray-300 space-y-2 mb-5 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                            ${firstHighlights.map(item => `
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-shield-alt text-cyan-400 mt-0.5"></i>
+                                    <span class="line-clamp-2">${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${project.tags.map(t => `<span class="text-xs px-2.5 py-1 rounded-md bg-white/10 text-gray-200 border border-white/15">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-white/10 relative z-10">
+                        <span class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>${currentLang === 'en' ? 'View Full Project Page' : 'מעבר לעמוד הפרויקט'}</span>
+                        </span>
+                        <div class="flex items-center gap-4">
+                            ${linksHtml}
+                        </div>
+                    </div>
+                `;
+
+                // 3D Tilt & Spotlight
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -3.5;
+                    const rotateY = ((x - centerX) / centerX) * 3.5;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+                });
+
+                card.addEventListener('click', () => openProjectPage(project, true));
+                projectsGrid.appendChild(card);
+            });
+        }
+
+        // --- Filter Tabs ---
+        const filterBtns = document.querySelectorAll('.proj-filter');
+        function setActiveFilterTab(filter) {
+            activeFilter = filter;
+            filterBtns.forEach(b => {
+                if (b.getAttribute('data-filter') === filter) {
+                    b.classList.add('active');
+                    b.classList.remove('bg-white/5', 'text-gray-300');
+                } else {
+                    b.classList.remove('active');
+                    b.classList.add('bg-white/5', 'text-gray-300');
+                }
+            });
+            renderProjects();
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => setActiveFilterTab(btn.getAttribute('data-filter')));
+        });
+
+        // Apply Role Mode on Load if ?role= is passed
+        if (activeRoleCfg.badge_en) {
+            const badgeEl = document.getElementById('hero-badge');
+            const headEl = document.getElementById('hero-headline');
+            badgeEl.setAttribute('data-en', activeRoleCfg.badge_en);
+            badgeEl.setAttribute('data-he', activeRoleCfg.badge_he);
+            badgeEl.textContent = activeRoleCfg.badge_en;
+
+            headEl.setAttribute('data-en', activeRoleCfg.headline_en);
+            headEl.setAttribute('data-he', activeRoleCfg.headline_he);
+            headEl.textContent = activeRoleCfg.headline_en;
+        }
+
+        updateResumeForRoleAndLang();
+        setActiveFilterTab(activeFilter);
+        renderTechStack();
+
+        // Open project page directly if loaded via #project/<id>
+        if (window.location.hash.startsWith('#project/')) {
+            const pid = window.location.hash.replace('#project/', '');
+            const found = projectsData.find(p => p.id === pid);
+            if (found) openProjectPage(found, false);
+        }
+
+        // --- Scroll Progress Bar ---
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+        });
+
+        // --- Language Switcher ---
+        const langBtn = document.getElementById('lang-toggle');
+        const aiInput = document.getElementById('ai-input');
+        
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'he' : 'en';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'he' ? 'rtl' : 'ltr';
+            langBtn.textContent = currentLang === 'en' ? 'עברית' : 'EN';
+            aiInput.placeholder = aiInput.getAttribute(`data-placeholder-${currentLang}`);
+            
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+
+            updateResumeForRoleAndLang();
+            renderProjects();
+            renderTechStack();
+
+            if (currentOpenProjectId) {
+                const openProj = projectsData.find(p => p.id === currentOpenProjectId);
+                if (openProj) openProjectPage(openProj, false);
+            }
+        });
+
+        // --- Copy Contact Info ---
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailText = document.getElementById('copy-email-text');
+        copyEmailBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('Yael Kravitz | Email: y33144803@gmail.com | Phone: 053-3144803 | GitHub: https://github.com/y33144803-pixel');
+            copyEmailText.textContent = currentLang === 'en' ? 'Copied!' : 'הועתק!';
+            setTimeout(() => {
+                copyEmailText.textContent = currentLang === 'en' ? 'Copy Contact Info' : 'העתק פרטי קשר';
+            }, 2000);
+        });
+
+        // --- Interactive AI Assistant ---
+        const aiDrawer = document.getElementById('ai-drawer');
+        const toggleAiBtn = document.getElementById('toggle-ai');
+        const closeAiBtn = document.getElementById('close-ai');
+        const aiMessages = document.getElementById('ai-messages');
+        const aiForm = document.getElementById('ai-form');
+
+        toggleAiBtn.addEventListener('click', () => aiDrawer.classList.toggle('hidden'));
+        closeAiBtn.addEventListener('click', () => aiDrawer.classList.add('hidden'));
+
+        const knowledgeBase = {
+            superpower: {
+                q_en: "Why hire Yael?",
+                a_en: "Yael combines Software Practical Engineering with hands-on AI Agent orchestration, full-stack delivery (Python, .NET 8, Java, Angular 21, React 19, Node.js), and Kama-Tech low-level systems training. Her background in financial accuracy translates into strict deterministic guardrails and clean, testable code.",
+                q_he: "למה לגייס את יעל?",
+                a_he: "יעל משלבת השכלה כהנדסאית תוכנה עם ניסיון מעשי בבניית סוכני AI, פיתוח Full-Stack (Python, .NET 8, Java, Angular 21, React 19, Node.js) והתמחות קמא-טק במערכות משובצות. הרקע שלה בדיוק פיננסי מתורגם לכתיבת Guardrails דטרמיניסטיים וקוד נקי ואמין."
+            },
+            guardrails: {
+                q_en: "How do her AI Guardrails work?",
+                a_en: "In Strauss Car Advisor, she decoupled LLM conversation routing from math: all 2025 tax brackets and net-salary calculations run in deterministic Python code (backend/calc_engine.py) with numeric & action guards. In GEOPulse, she paired 4 sequential agents (Generator, Target, Attacker, Judge) with live Tavily verification.",
+                q_he: "איך עובדים ה-Guardrails בפרויקטי ה-AI?",
+                a_he: "ביועץ הרכב של שטראוס היא הפרידה לחלוטין בין השיחה לחישוב: כל חישובי המס והנטו רצים בקוד Python דטרמיניסטי (backend/calc_engine.py) עם שומר מספרים ושומר פעולות. ב-GEOPulse היא שילבה 4 סוכנים עם אימות חי ב-Tavily לזיהוי פערי מידע ומניעת הזיות."
+            },
+            fullstack: {
+                q_en: "Tell me about her Full-Stack & Java/C# projects.",
+                a_en: "She built TeamTasks (Angular 21 Standalone Components, Signals, RxJS, Angular Material + Node.js/Express/better-sqlite3/JWT), the Electron + React 19 + TypeScript File Browser Agent with dynamic SKILL.md loading, plus .NET 8 Minimal APIs and Java automation frameworks.",
+                q_he: "ספר לי על פרויקטי ה-Full-Stack, C# ו-Java.",
+                a_he: "היא פיתחה את TeamTasks (Angular 21 עם Signals ו-Standalone Components לצד Node.js/Express/better-sqlite3/JWT), את סוכן הדסקטופ ב-Electron + React 19 + TypeScript עם טעינת SKILL.md דינמית, לצד מערכות ב-.NET 8 ו-Java."
+            },
+            embedded: {
+                q_en: "What is her Embedded & Chip Verification experience?",
+                a_en: "Through Kama-Tech, Yael built a real-time FreeRTOS / CMSIS-RTOS V2 sensor monitor on STM32L152 (ARM Cortex-M3) with TIM2, ADC, and custom Linker Scripts (.ld), plus a hierarchical SystemVerilog UVM verification environment (CRV, SVA, Scoreboard) and hardware FSMs.",
+                q_he: "מה הניסיון שלה בשבבים ומערכות משובצות?",
+                a_he: "במסגרת תוכנית קמא-טק, יעל פיתחה מערכת זמן אמת מבוססת FreeRTOS על בקר STM32L152 עם דרייברי HAL/LL ו-Linker Scripts (.ld), סביבת אימות שבבים היררכית בתקן UVM ב-SystemVerilog ופרויקטי חומרה מבוססי מכונות מצבים (FSM)."
+            },
+            contact: {
+                q_en: "How can I contact Yael?",
+                a_en: "Email: y33144803@gmail.com | Phone: 053-3144803 | GitHub: github.com/y33144803-pixel.",
+                q_he: "איך אפשר ליצור קשר עם יעל?",
+                a_he: "מייל: y33144803@gmail.com | טלפון: 053-3144803 | GitHub: github.com/y33144803-pixel."
+            }
+        };
+
+        function appendChatWithTyping(question, answer) {
+            const userBubble = document.createElement('div');
+            userBubble.className = 'p-3 rounded-2xl rounded-tr-none bg-purple-600/40 border border-purple-400/30 text-white text-xs font-semibold ml-6';
+            userBubble.textContent = question;
+            aiMessages.appendChild(userBubble);
+
+            const botBubble = document.createElement('div');
+            botBubble.className = 'p-3.5 rounded-2xl rounded-tl-none bg-white/10 border border-white/10 text-gray-200 text-xs leading-relaxed mr-4';
+            botBubble.innerHTML = '<span class="animate-pulse text-cyan-300">● ● ●</span>';
+            aiMessages.appendChild(botBubble);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+
+            setTimeout(() => {
+                botBubble.textContent = answer;
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+            }, 350);
+        }
+
+        document.querySelectorAll('.ai-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const topic = btn.getAttribute('data-topic');
+                const entry = knowledgeBase[topic];
+                appendChatWithTyping(entry[`q_${currentLang}`], entry[`a_${currentLang}`]);
+            });
+        });
+
+        aiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rawText = aiInput.value.trim();
+            if (!rawText) return;
+            aiInput.value = '';
+
+            const lower = rawText.toLowerCase();
+            let matchedTopic = 'superpower';
+
+            if (lower.includes('contact') || lower.includes('email') || lower.includes('phone') || lower.includes('מייל') || lower.includes('טלפון') || lower.includes('קשר')) {
+                matchedTopic = 'contact';
+            } else if (lower.includes('guardrail') || lower.includes('hallucinat') || lower.includes('agent') || lower.includes('strauss') || lower.includes('geo') || lower.includes('הזיות') || lower.includes('סוכן')) {
+                matchedTopic = 'guardrails';
+            } else if (lower.includes('embed') || lower.includes('stm32') || lower.includes('uvm') || lower.includes('chip') || lower.includes('rtos') || lower.includes('חומרה') || lower.includes('שבבים')) {
+                matchedTopic = 'embedded';
+            } else if (lower.includes('full') || lower.includes('angular') || lower.includes('react') || lower.includes('java') || lower.includes('.net') || lower.includes('node')) {
+                matchedTopic = 'fullstack';
+            }
+
+            appendChatWithTyping(rawText, knowledgeBase[matchedTopic][`a_${currentLang}`]);
+        });
+
+        // --- Cursor Glow & Particle Network Canvas ---
+        const cursorGlow = document.getElementById('cursor-glow');
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 220 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.baseSize = Math.random() * 2.2 + 1.2;
+                this.size = this.baseSize;
+                this.vx = (Math.random() - 0.5) * 0.7;
+                this.vy = (Math.random() - 0.5) * 0.7;
+                const palette = ['168, 85, 247', '6, 182, 212', '59, 130, 246'];
+                this.rgb = palette[Math.floor(Math.random() * palette.length)];
+            }
+
+            draw(isNearMouse) {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.rgb}, ${isNearMouse ? 1 : 0.85})`;
+                if (isNearMouse) {
+                    ctx.shadowBlur = 14;
+                    ctx.shadowColor = `rgba(${this.rgb}, 0.9)`;
+                }
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+
+            update() {
+                let isNearMouse = false;
+                if (mouse.x !== null && mouse.y !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < mouse.radius) {
+                        isNearMouse = true;
+                        const force = (mouse.radius - distance) / mouse.radius;
+                        this.x += (dx / distance) * force * 1.8;
+                        this.y += (dy / distance) * force * 1.8;
+                        this.size = this.baseSize * (1 + force * 1.4);
+                    } else {
+                        this.size = this.baseSize;
+                    }
+                } else {
+                    this.size = this.baseSize;
+                }
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                this.draw(isNearMouse);
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 8500), 150);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.update();
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dxMouse = p.x - mouse.x;
+                    const dyMouse = p.y - mouse.y;
+                    const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+
+                    if (distMouse < mouse.radius) {
+                        const alpha = (1 - distMouse / mouse.radius) * 0.75;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+                        ctx.lineWidth = 1.3;
+                        ctx.stroke();
+                    }
+                }
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 130) {
+                        const alpha = (1 - dist / 130) * 0.35;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            
+            cursorGlow.style.opacity = '1';
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+            cursorGlow.style.opacity = '0';
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animate();
+    </script>
+</body>
+</html>
