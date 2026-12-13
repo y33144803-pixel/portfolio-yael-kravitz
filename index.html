@@ -236,11 +236,14 @@
 
     <!-- Header / Navigation -->
     <header class="fixed top-0 w-full z-50 glass-panel border-b border-white/10 py-4 px-6 md:px-12">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div id="header-inner" dir="rtl" class="max-w-7xl mx-auto flex justify-between items-center">
             <a href="#" id="brand-logo" class="text-xl font-extrabold bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
                 Yael Kravitz
             </a>
-            <div class="flex items-center gap-6">
+            <div id="header-controls" dir="ltr" class="flex items-center gap-6">
+                <button id="lang-toggle" type="button" class="btn-shimmer px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold tracking-wide cursor-pointer">
+                    English
+                </button>
                 <nav class="hidden md:flex gap-7 text-sm font-semibold">
                     <a href="#about" class="nav-link portfolio-nav" data-en="About" data-he="אודותיי">About</a>
                     <a href="#projects" class="nav-link portfolio-nav" data-en="Projects" data-he="פרויקטים">Projects</a>
@@ -249,9 +252,6 @@
                     <a href="#resume" class="nav-link portfolio-nav" data-en="Resume" data-he="קורות חיים">Resume</a>
                     <a href="#contact" class="nav-link portfolio-nav" data-en="Contact" data-he="צור קשר">Contact</a>
                 </nav>
-                <button id="lang-toggle" class="btn-shimmer px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold tracking-wide cursor-pointer">
-                    עברית
-                </button>
             </div>
         </div>
     </header>
@@ -283,7 +283,7 @@
                 </p>
 
                 <div class="flex flex-wrap justify-center gap-4 pt-4">
-                    <a href="#projects" class="btn-shimmer px-7 py-3.5 rounded-xl glass-panel border-cyan-400/40 hover:border-cyan-400 hover:bg-cyan-500/15 font-bold flex items-center gap-2 text-white">
+                    <a href="#projects" class="btn-shimmer px-7 py-3.5 rounded-xl glass-panel hover:border-white/30 hover:bg-white/10 font-bold flex items-center gap-2 text-white">
                         <i class="fas fa-folder-open text-cyan-400"></i>
                         <span data-en="Explore Work" data-he="צפייה בפרויקטים">Explore Work</span>
                     </a>
@@ -413,19 +413,19 @@
 
                 <!-- Category Switcher -->
                 <div class="flex flex-wrap justify-center gap-2.5">
-                    <button class="filter-btn proj-filter active px-5 py-2.5 rounded-xl border border-white/15 text-sm font-bold cursor-pointer" data-filter="featured" data-en="Featured" data-he="פרויקטים נבחרים">
+                    <button type="button" class="filter-btn proj-filter active px-5 py-2.5 rounded-xl border border-white/15 text-sm font-bold cursor-pointer" data-filter="featured" data-en="Featured" data-he="פרויקטים נבחרים">
                         Featured
                     </button>
-                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="all" data-en="All Projects" data-he="כל הפרויקטים">
+                    <button type="button" class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="all" data-en="All Projects" data-he="כל הפרויקטים">
                         All Projects
                     </button>
-                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="ai" data-en="AI & Agents" data-he="בינה מלאכותית וסוכנים">
+                    <button type="button" class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="ai" data-en="AI & Agents" data-he="בינה מלאכותית וסוכנים">
                         AI & Agents
                     </button>
-                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="fullstack" data-en="Full-Stack & Backend" data-he="Full-Stack וצד שרת">
+                    <button type="button" class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="fullstack" data-en="Full-Stack & Backend" data-he="Full-Stack וצד שרת">
                         Full-Stack & Backend
                     </button>
-                    <button class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="embedded" data-en="Embedded & Hardware" data-he="חומרה ומערכות משובצות">
+                    <button type="button" class="filter-btn proj-filter px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-sm font-bold cursor-pointer" data-filter="embedded" data-en="Embedded & Hardware" data-he="חומרה ומערכות משובצות">
                         Embedded & Hardware
                     </button>
                 </div>
@@ -448,22 +448,22 @@
 
             <!-- Interactive Domain Tabs -->
             <div class="flex flex-wrap justify-center gap-2.5 mb-8">
-                <button class="filter-btn tech-tab active px-4 py-2 rounded-xl border border-white/15 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="all" data-en="All Stack" data-he="כל הטכנולוגיות">
+                <button type="button" class="filter-btn tech-tab active px-4 py-2 rounded-xl border border-white/15 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="all" data-en="All Stack" data-he="כל הטכנולוגיות">
                     All Stack
                 </button>
-                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="ai" data-en="AI, Agents & ML" data-he="בינה מלאכותית ולמידת מכונה">
+                <button type="button" class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="ai" data-en="AI, Agents & ML" data-he="בינה מלאכותית ולמידת מכונה">
                     AI, Agents & ML
                 </button>
-                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="languages" data-en="Languages" data-he="שפות תכנות">
+                <button type="button" class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="languages" data-en="Languages" data-he="שפות תכנות">
                     Languages
                 </button>
-                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="web" data-en="Backend & Frontend" data-he="Full-Stack וצד שרת">
+                <button type="button" class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="web" data-en="Backend & Frontend" data-he="Full-Stack וצד שרת">
                     Backend & Frontend
                 </button>
-                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="cloud" data-en="Cloud, Data & DevOps" data-he="ענן, מסדי נתונים וכלים">
+                <button type="button" class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="cloud" data-en="Cloud, Data & DevOps" data-he="ענן, מסדי נתונים וכלים">
                     Cloud, Data & DevOps
                 </button>
-                <button class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="embedded" data-en="Embedded, Chips & QA" data-he="שבבים, חומרה ובדיקות">
+                <button type="button" class="filter-btn tech-tab px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-tech-cat="embedded" data-en="Embedded, Chips & QA" data-he="שבבים, חומרה ובדיקות">
                     Embedded, Chips & QA
                 </button>
             </div>
@@ -518,25 +518,41 @@
 
         <!-- Resume Viewer Section -->
         <section id="resume" class="py-20 px-6 max-w-5xl mx-auto z-10 relative">
-            <div class="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
                 <div class="inline-block">
                     <h2 class="text-3xl md:text-4xl font-extrabold mb-3" data-en="Resume" data-he="קורות חיים">Resume</h2>
                     <div class="h-1.5 w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 rounded-full"></div>
                 </div>
-                <div class="flex gap-3">
-                    <a id="resume-fullscreen-link" href="Yael_Kravitz_CV_EN.pdf" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel hover:bg-white/15 font-semibold text-sm flex items-center gap-2">
+                <div class="flex flex-wrap gap-3">
+                    <a id="resume-fullscreen-link" href="Yael_Kravitz_Software_Engineer.pdf" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel hover:bg-white/15 font-semibold text-sm flex items-center gap-2">
                         <i class="fas fa-external-link-alt text-cyan-400"></i>
                         <span data-en="Open Fullscreen" data-he="פתיחה בחלון מלא">Open Fullscreen</span>
                     </a>
-                    <a id="resume-download-link" href="Yael_Kravitz_CV_EN.pdf" download="Yael_Kravitz_CV_EN.pdf" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 font-bold text-sm flex items-center gap-2">
+                    <a id="resume-download-link" href="Yael_Kravitz_Software_Engineer.pdf" download="Yael_Kravitz_Software_Engineer.pdf" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 font-bold text-sm flex items-center gap-2">
                         <i class="fas fa-download text-cyan-400"></i>
                         <span data-en="Download PDF" data-he="הורדת PDF">Download PDF</span>
                     </a>
                 </div>
             </div>
 
+            <!-- 4 Resume Tracks Selector (Synced with Active Language = 8 CVs Total) -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                <button type="button" class="filter-btn cv-role-btn active px-4 py-2 rounded-xl border border-white/15 text-xs sm:text-sm font-bold cursor-pointer" data-cv-role="software" data-en="Software Engineer" data-he="מפתחת תוכנה">
+                    Software Engineer
+                </button>
+                <button type="button" class="filter-btn cv-role-btn px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-cv-role="ai" data-en="AI Developer" data-he="מפתחת AI">
+                    AI Developer
+                </button>
+                <button type="button" class="filter-btn cv-role-btn px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-cv-role="fullstack" data-en="Full-Stack Developer" data-he="מפתחת פולסטאק">
+                    Full-Stack Developer
+                </button>
+                <button type="button" class="filter-btn cv-role-btn px-4 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-300 text-xs sm:text-sm font-bold cursor-pointer" data-cv-role="embedded" data-en="Embedded Engineer" data-he="Embedded Engineer">
+                    Embedded Engineer
+                </button>
+            </div>
+
             <div class="glass-panel rounded-3xl p-3 md:p-4 border border-white/15">
-                <iframe id="resume-iframe" src="Yael_Kravitz_CV_EN.pdf#view=FitH" class="w-full h-[780px] rounded-2xl bg-slate-900" title="Yael Kravitz Resume"></iframe>
+                <iframe id="resume-iframe" src="Yael_Kravitz_Software_Engineer.pdf" class="w-full h-[780px] rounded-2xl border-0 bg-slate-900" title="Yael Kravitz Resume"></iframe>
             </div>
         </section>
 
@@ -546,7 +562,7 @@
     <section id="project-detail-page" class="hidden min-h-screen pt-28 pb-20 px-6 max-w-5xl mx-auto z-10 relative">
         <!-- Top Breadcrumb & Back Navigation -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <button id="back-to-portfolio-btn" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel hover:bg-white/15 border border-white/15 text-sm font-bold flex items-center gap-2.5 cursor-pointer text-cyan-300">
+            <button type="button" id="back-to-portfolio-btn" class="btn-shimmer px-5 py-2.5 rounded-xl glass-panel hover:bg-white/15 border border-white/15 text-sm font-bold flex items-center gap-2.5 cursor-pointer text-cyan-300">
                 <i class="fas fa-arrow-left"></i>
                 <span data-en="Back to All Projects" data-he="חזרה לכל הפרויקטים">Back to All Projects</span>
             </button>
@@ -608,7 +624,7 @@
                         <i class="fas fa-terminal"></i>
                         <span>quick_start.sh</span>
                     </div>
-                    <button id="copy-cmd-btn" class="text-[11px] font-mono-code px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-gray-200 cursor-pointer flex items-center gap-1.5">
+                    <button type="button" id="copy-cmd-btn" class="text-[11px] font-mono-code px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-gray-200 cursor-pointer flex items-center gap-1.5">
                         <i class="fas fa-copy"></i>
                         <span>Copy</span>
                     </button>
@@ -623,7 +639,7 @@
                 <h3 class="text-xs font-mono-code uppercase tracking-wider text-blue-300 font-bold mb-3" data-en="Technologies & Tools Used" data-he="טכנולוגיות וכלים בפרויקט">Technologies & Tools Used</h3>
                 <div id="pp-tags" class="flex flex-wrap gap-2"></div>
             </div>
-            <button onclick="closeProjectPage()" class="btn-shimmer shrink-0 px-6 py-3 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 text-white font-bold text-sm flex items-center gap-2 cursor-pointer">
+            <button type="button" onclick="closeProjectPage()" class="btn-shimmer shrink-0 px-6 py-3 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 text-white font-bold text-sm flex items-center gap-2 cursor-pointer">
                 <i class="fas fa-arrow-left text-cyan-400"></i>
                 <span data-en="Back to Portfolio" data-he="חזרה לתיק העבודות">Back to Portfolio</span>
             </button>
@@ -643,11 +659,11 @@
                 Looking for a developer who brings engineering rigor, precision, and clean code? Let's connect and discuss how I can contribute to your team.
             </p>
             <div class="flex flex-wrap justify-center gap-4 pt-2">
-                <a href="mailto:y33144803@gmail.com" class="btn-shimmer px-6 py-3 rounded-xl glass-panel border-cyan-400/40 hover:bg-cyan-500/15 font-bold text-sm flex items-center gap-2">
+                <a href="mailto:y33144803@gmail.com" class="btn-shimmer px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-sm flex items-center gap-2">
                     <i class="fas fa-envelope text-cyan-400"></i>
                     <span>y33144803@gmail.com</span>
                 </a>
-                <button id="copy-email-btn" class="btn-shimmer px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-sm flex items-center gap-2 cursor-pointer">
+                <button type="button" id="copy-email-btn" class="btn-shimmer px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-sm flex items-center gap-2 cursor-pointer">
                     <i class="fas fa-copy text-cyan-400"></i>
                     <span id="copy-email-text" data-en="Copy Contact Info" data-he="העתק פרטי קשר">Copy Contact Info</span>
                 </button>
@@ -682,7 +698,7 @@
                         </div>
                     </div>
                 </div>
-                <button id="close-ai" class="text-white/80 hover:text-white cursor-pointer p-1"><i class="fas fa-times"></i></button>
+                <button type="button" id="close-ai" class="text-white/80 hover:text-white cursor-pointer p-1"><i class="fas fa-times"></i></button>
             </div>
             
             <div id="ai-messages" class="p-4 space-y-3 h-72 overflow-y-auto text-xs sm:text-sm bg-slate-950/50">
@@ -694,19 +710,19 @@
             </div>
 
             <div class="px-3 py-2.5 border-t border-white/10 flex flex-wrap gap-1.5 bg-slate-950/70">
-                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-500/30 transition cursor-pointer"
+                <button type="button" class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-500/30 transition cursor-pointer"
                         data-topic="superpower" data-en="Why hire Yael?" data-he="למה לגייס את יעל?">
                     Why hire Yael?
                 </button>
-                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-500/30 transition cursor-pointer"
+                <button type="button" class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-500/30 transition cursor-pointer"
                         data-topic="guardrails" data-en="AI Guardrails" data-he="איך עובדים ה-Guardrails?">
                     AI Guardrails
                 </button>
-                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-blue-500/20 hover:bg-blue-500/35 text-blue-200 border border-blue-500/30 transition cursor-pointer"
+                <button type="button" class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-blue-500/20 hover:bg-blue-500/35 text-blue-200 border border-blue-500/30 transition cursor-pointer"
                         data-topic="fullstack" data-en="Full-Stack & Java/C#" data-he="פרויקטי Full-Stack">
                     Full-Stack & Java/C#
                 </button>
-                <button class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-500/30 transition cursor-pointer"
+                <button type="button" class="ai-preset text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-500/30 transition cursor-pointer"
                         data-topic="embedded" data-en="Chips & RTOS" data-he="שבבים ו-RTOS">
                     Chips & RTOS
                 </button>
@@ -723,7 +739,7 @@
             </form>
         </div>
 
-        <button id="toggle-ai" class="btn-shimmer flex items-center gap-2.5 px-5 py-3.5 rounded-full glass-panel border-cyan-400/50 hover:bg-cyan-500/15 shadow-2xl text-sm font-bold cursor-pointer">
+        <button type="button" id="toggle-ai" class="btn-shimmer flex items-center gap-2.5 px-5 py-3.5 rounded-full glass-panel border-cyan-400/50 hover:bg-cyan-500/15 shadow-2xl text-sm font-bold cursor-pointer">
             <i class="fas fa-sparkles text-base text-cyan-400"></i>
             <span data-en="Ask Yael's AI" data-he="שאל את ה-AI של יעל">Ask Yael's AI</span>
         </button>
@@ -817,6 +833,7 @@
 
         function renderTechStack() {
             const container = document.getElementById('tech-stack-container');
+            if (!container) return;
             container.innerHTML = '';
 
             const visibleCats = activeTechCat === 'all'
@@ -1147,15 +1164,19 @@ npm test`,
             }
         ];
 
-        // --- Dynamic Role-Based & Language-Aware Resume Mapping (8 CVs: AI, FS, Embedded, Default x EN/HE) ---
+        // --- Dynamic Role-Based & Language-Aware Resume Mapping (8 CVs: Software, AI, Full-Stack, Embedded x EN/HE) ---
         const urlParams = new URLSearchParams(window.location.search);
-        const roleParam = (urlParams.get('role') || 'default').toLowerCase();
+        const rawRoleParam = (urlParams.get('role') || 'software').toLowerCase();
 
         const roleConfigs = {
-            default: {
+            software: {
+                badge_en: "Software & AI Engineer",
+                badge_he: "מהנדסת תוכנה ובינה מלאכותית",
+                headline_en: "Building Intelligent Systems That Never Guess.",
+                headline_he: "בונה מערכות חכמות, מדויקות ואמינות מקצה לקצה.",
                 filter: "featured",
-                pdf_en: "Yael_Kravitz_CV_EN.pdf",
-                pdf_he: "Yael_Kravitz_CV_HE.pdf"
+                pdf_en: "Yael_Kravitz_Software_Engineer.pdf",
+                pdf_he: "יעל_קרביץ_מפתחת_תוכנה.pdf"
             },
             ai: {
                 badge_en: "AI & Multi-Agent Systems Engineer",
@@ -1163,8 +1184,8 @@ npm test`,
                 headline_en: "Building Production AI Agents With Deterministic Precision.",
                 headline_he: "בונה סוכני AI אמינים עם דיוק הנדסי דטרמיניסטי.",
                 filter: "ai",
-                pdf_en: "Yael_Kravitz_AI_EN.pdf",
-                pdf_he: "Yael_Kravitz_AI_HE.pdf"
+                pdf_en: "Yael_Kravitz_AI_Developer.pdf",
+                pdf_he: "AI_יעל_קרביץ_מפתחת.pdf"
             },
             fullstack: {
                 badge_en: "Full-Stack & AI Software Engineer",
@@ -1172,17 +1193,8 @@ npm test`,
                 headline_en: "End-to-End Web, Desktop & Cloud Architecture.",
                 headline_he: "ארכיטקטורת Web, דסקטופ וענן מקצה לקצה.",
                 filter: "fullstack",
-                pdf_en: "Yael_Kravitz_FS_EN.pdf",
-                pdf_he: "Yael_Kravitz_FS_HE.pdf"
-            },
-            fs: {
-                badge_en: "Full-Stack & AI Software Engineer",
-                badge_he: "מפתחת Full-Stack ובינה מלאכותית",
-                headline_en: "End-to-End Web, Desktop & Cloud Architecture.",
-                headline_he: "ארכיטקטורת Web, דסקטופ וענן מקצה לקצה.",
-                filter: "fullstack",
-                pdf_en: "Yael_Kravitz_FS_EN.pdf",
-                pdf_he: "Yael_Kravitz_FS_HE.pdf"
+                pdf_en: "Yael_Kravitz_FullStack_Developer.pdf",
+                pdf_he: "יעל_קרביץ_מפתחת_פולסטאק.pdf"
             },
             embedded: {
                 badge_en: "Hardware Verification & Embedded Systems Engineer",
@@ -1190,24 +1202,68 @@ npm test`,
                 headline_en: "Root-Level Firmware, Real-Time RTOS & UVM Verification.",
                 headline_he: "קושחת זמן אמת, מערכות משובצות ואימות שבבים ב-UVM.",
                 filter: "all",
-                pdf_en: "Yael_Kravitz_Embedded_EN.pdf",
-                pdf_he: "Yael_Kravitz_Embedded_HE.pdf"
+                pdf_en: "Yael_Kravitz_Embedded_Engineer.pdf",
+                pdf_he: "Enginner_Embedded_יעל_קרביץ.pdf"
             }
         };
 
-        const activeRoleCfg = roleConfigs[roleParam] || roleConfigs.default;
+        const roleAliases = {
+            default: 'software',
+            fs: 'fullstack'
+        };
+
+        let activeCvRole = roleConfigs[rawRoleParam]
+            ? rawRoleParam
+            : (roleAliases[rawRoleParam] || 'software');
 
         let currentLang = 'en';
-        let activeFilter = activeRoleCfg.filter;
+        let activeFilter = roleConfigs[activeCvRole].filter;
         let currentOpenProjectId = null;
 
-        function updateResumeForRoleAndLang() {
-            const pdfFile = activeRoleCfg[`pdf_${currentLang}`] || (currentLang === 'en' ? 'Yael_Kravitz_CV_EN.pdf' : 'Yael_Kravitz_CV_HE.pdf');
-            document.getElementById('resume-iframe').src = `${pdfFile}#view=FitH`;
-            document.getElementById('resume-fullscreen-link').href = pdfFile;
-            document.getElementById('resume-download-link').href = pdfFile;
-            document.getElementById('resume-download-link').download = pdfFile;
+        function setActiveCvRole(roleKey) {
+            if (!roleConfigs[roleKey]) return;
+            activeCvRole = roleKey;
+
+            document.querySelectorAll('.cv-role-btn').forEach(btn => {
+                if (btn.getAttribute('data-cv-role') === roleKey) {
+                    btn.classList.add('active');
+                    btn.classList.remove('bg-white/5', 'text-gray-300');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('bg-white/5', 'text-gray-300');
+                }
+            });
+
+            updateResumeForRoleAndLang();
         }
+
+        function updateResumeForRoleAndLang() {
+            try {
+                const cfg = roleConfigs[activeCvRole] || roleConfigs.software;
+                const pdfFile = cfg[`pdf_${currentLang}`] || "Yael_Kravitz_Software_Engineer.pdf";
+                const encodedPdf = encodeURI(pdfFile);
+
+                const iframeEl = document.getElementById('resume-iframe');
+                const fullLink = document.getElementById('resume-fullscreen-link');
+                const dlLink = document.getElementById('resume-download-link');
+
+                if (iframeEl) iframeEl.src = encodedPdf;
+                if (fullLink) fullLink.href = encodedPdf;
+                if (dlLink) {
+                    dlLink.href = encodedPdf;
+                    dlLink.download = pdfFile;
+                }
+            } catch (err) {
+                console.error("Resume update error:", err);
+            }
+        }
+
+        document.querySelectorAll('.cv-role-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                setActiveCvRole(btn.getAttribute('data-cv-role'));
+            });
+        });
 
         const projectsGrid = document.getElementById('projects-grid');
         const mainPortfolioView = document.getElementById('main-portfolio-view');
@@ -1324,7 +1380,7 @@ npm test`,
 
         // Top nav links return from project page to portfolio section cleanly
         document.querySelectorAll('.portfolio-nav, #brand-logo').forEach(link => {
-            link.addEventListener('click', (e) => {
+            link.addEventListener('click', () => {
                 if (currentOpenProjectId) {
                     const targetHash = link.getAttribute('href');
                     closeProjectPage(false, false);
@@ -1357,6 +1413,7 @@ npm test`,
         });
 
         function renderProjects() {
+            if (!projectsGrid) return;
             projectsGrid.innerHTML = '';
             const filtered = projectsData.filter(p => activeFilter === 'all' || p.categories.includes(activeFilter));
 
@@ -1451,19 +1508,20 @@ npm test`,
         });
 
         // Apply Role Mode on Load if ?role= is passed
-        if (activeRoleCfg.badge_en) {
+        const initialRoleCfg = roleConfigs[activeCvRole];
+        if (initialRoleCfg) {
             const badgeEl = document.getElementById('hero-badge');
             const headEl = document.getElementById('hero-headline');
-            badgeEl.setAttribute('data-en', activeRoleCfg.badge_en);
-            badgeEl.setAttribute('data-he', activeRoleCfg.badge_he);
-            badgeEl.textContent = activeRoleCfg.badge_en;
+            badgeEl.setAttribute('data-en', initialRoleCfg.badge_en);
+            badgeEl.setAttribute('data-he', initialRoleCfg.badge_he);
+            badgeEl.textContent = initialRoleCfg.badge_en;
 
-            headEl.setAttribute('data-en', activeRoleCfg.headline_en);
-            headEl.setAttribute('data-he', activeRoleCfg.headline_he);
-            headEl.textContent = activeRoleCfg.headline_en;
+            headEl.setAttribute('data-en', initialRoleCfg.headline_en);
+            headEl.setAttribute('data-he', initialRoleCfg.headline_he);
+            headEl.textContent = initialRoleCfg.headline_en;
         }
 
-        updateResumeForRoleAndLang();
+        setActiveCvRole(activeCvRole);
         setActiveFilterTab(activeFilter);
         renderTechStack();
 
@@ -1485,38 +1543,62 @@ npm test`,
         // --- Language Switcher ---
         const langBtn = document.getElementById('lang-toggle');
         const aiInput = document.getElementById('ai-input');
+        const headerInner = document.getElementById('header-inner');
+        const headerControls = document.getElementById('header-controls');
         
-        langBtn.addEventListener('click', () => {
-            currentLang = currentLang === 'en' ? 'he' : 'en';
-            document.documentElement.lang = currentLang;
-            document.documentElement.dir = currentLang === 'he' ? 'rtl' : 'ltr';
-            langBtn.textContent = currentLang === 'en' ? 'עברית' : 'EN';
-            aiInput.placeholder = aiInput.getAttribute(`data-placeholder-${currentLang}`);
-            
-            document.querySelectorAll('[data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
+        if (langBtn) {
+            langBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                currentLang = currentLang === 'en' ? 'he' : 'en';
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = currentLang === 'he' ? 'rtl' : 'ltr';
+
+                // Header links alignment: Right in Hebrew, Left in English; language button first
+                if (headerInner && headerControls) {
+                    if (currentLang === 'he') {
+                        headerInner.dir = 'ltr';
+                        headerControls.dir = 'rtl';
+                    } else {
+                        headerInner.dir = 'rtl';
+                        headerControls.dir = 'ltr';
+                    }
+                }
+
+                langBtn.textContent = currentLang === 'en' ? 'English' : 'עברית';
+                if (aiInput) {
+                    aiInput.placeholder = aiInput.getAttribute(`data-placeholder-${currentLang}`) || '';
+                }
+                
+                document.querySelectorAll('[data-en]').forEach(el => {
+                    const translated = el.getAttribute(`data-${currentLang}`);
+                    if (translated !== null) {
+                        el.textContent = translated;
+                    }
+                });
+
+                updateResumeForRoleAndLang();
+                renderProjects();
+                renderTechStack();
+
+                if (currentOpenProjectId) {
+                    const openProj = projectsData.find(p => p.id === currentOpenProjectId);
+                    if (openProj) openProjectPage(openProj, false);
+                }
             });
-
-            updateResumeForRoleAndLang();
-            renderProjects();
-            renderTechStack();
-
-            if (currentOpenProjectId) {
-                const openProj = projectsData.find(p => p.id === currentOpenProjectId);
-                if (openProj) openProjectPage(openProj, false);
-            }
-        });
+        }
 
         // --- Copy Contact Info ---
         const copyEmailBtn = document.getElementById('copy-email-btn');
         const copyEmailText = document.getElementById('copy-email-text');
-        copyEmailBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText('Yael Kravitz | Email: y33144803@gmail.com | Phone: 053-3144803 | GitHub: https://github.com/y33144803-pixel');
-            copyEmailText.textContent = currentLang === 'en' ? 'Copied!' : 'הועתק!';
-            setTimeout(() => {
-                copyEmailText.textContent = currentLang === 'en' ? 'Copy Contact Info' : 'העתק פרטי קשר';
-            }, 2000);
-        });
+        if (copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText('Yael Kravitz | Email: y33144803@gmail.com | Phone: 053-3144803 | GitHub: https://github.com/y33144803-pixel');
+                copyEmailText.textContent = currentLang === 'en' ? 'Copied!' : 'הועתק!';
+                setTimeout(() => {
+                    copyEmailText.textContent = currentLang === 'en' ? 'Copy Contact Info' : 'העתק פרטי קשר';
+                }, 2000);
+            });
+        }
 
         // --- Interactive AI Assistant ---
         const aiDrawer = document.getElementById('ai-drawer');
