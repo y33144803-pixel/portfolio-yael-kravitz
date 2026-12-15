@@ -310,23 +310,29 @@
 
             <div class="space-y-6">
                 <!-- Full-Width Terminal Window -->
-                <div class="terminal-window rounded-2xl overflow-hidden">
+                <div id="about-terminal-window" class="terminal-window rounded-2xl overflow-hidden transition-all duration-300">
                     <!-- Terminal Title Bar -->
                     <div dir="ltr" class="px-5 py-3.5 bg-slate-900/95 border-b border-white/10 flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-rose-500/85"></span>
-                            <span class="w-3 h-3 rounded-full bg-amber-400/85"></span>
-                            <span class="w-3 h-3 rounded-full bg-emerald-500/85"></span>
+                            <button type="button" id="about-dot-close" title="Close / Reopen Terminal" class="group w-3.5 h-3.5 rounded-full bg-rose-500/85 hover:bg-rose-400 flex items-center justify-center cursor-pointer transition">
+                                <i class="fas fa-times text-[8px] text-rose-950 opacity-0 group-hover:opacity-100"></i>
+                            </button>
+                            <button type="button" id="about-dot-minimize" title="Minimize / Restore" class="group w-3.5 h-3.5 rounded-full bg-amber-400/85 hover:bg-amber-300 flex items-center justify-center cursor-pointer transition">
+                                <i class="fas fa-minus text-[8px] text-amber-950 opacity-0 group-hover:opacity-100"></i>
+                            </button>
+                            <button type="button" id="about-dot-expand" title="Expand / Compact" class="group w-3.5 h-3.5 rounded-full bg-emerald-500/85 hover:bg-emerald-400 flex items-center justify-center cursor-pointer transition">
+                                <i class="fas fa-expand-alt text-[7px] text-emerald-950 opacity-0 group-hover:opacity-100"></i>
+                            </button>
                         </div>
                         <div class="font-mono-code text-xs text-gray-400 flex items-center gap-2">
                             <i class="fas fa-terminal text-cyan-400"></i>
                             <span>yael@kravitz-dev:~/portfolio — zsh</span>
                         </div>
-                        <span class="text-[11px] font-mono-code text-emerald-400">● READY</span>
+                        <span id="about-terminal-status" class="text-[11px] font-mono-code text-emerald-400">● READY</span>
                     </div>
 
                     <!-- Terminal Body -->
-                    <div class="p-7 md:p-10 space-y-5">
+                    <div id="about-terminal-body" class="p-7 md:p-10 space-y-5">
                         <div dir="ltr" class="font-mono-code text-xs sm:text-sm text-cyan-400 flex items-center gap-2">
                             <span class="text-emerald-400">➜</span>
                             <span class="text-purple-400">~/portfolio</span>
@@ -353,6 +359,12 @@
                             <span><span class="text-emerald-400">✔</span> status: open_to_engineering_roles</span>
                             <span class="text-cyan-300">stack: [AI, FullStack, Embedded] <span class="animate-pulse">▋</span></span>
                         </div>
+                    </div>
+                    <div id="about-terminal-closed-bar" class="hidden px-6 py-4 bg-slate-950/80 flex items-center justify-between gap-4 font-mono-code text-xs text-gray-400">
+                        <span>Session suspended — <span class="text-cyan-300">about_yael.md</span></span>
+                        <button type="button" id="about-terminal-reopen" class="px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 cursor-pointer transition">
+                            $ reopen about_yael.md
+                        </button>
                     </div>
                 </div>
 
@@ -580,13 +592,13 @@
                 <i class="fas fa-arrow-left"></i>
                 <span data-en="Back to All Projects" data-he="חזרה לכל הפרויקטים">Back to All Projects</span>
             </button>
-            <div dir="ltr" class="flex items-center gap-2 text-xs font-mono-code text-gray-400 bg-white/5 px-3.5 py-1.5 rounded-lg border border-white/10">
-                <span>portfolio</span>
-                <span>/</span>
-                <span>projects</span>
-                <span>/</span>
-                <span id="pp-slug" class="text-cyan-300 font-semibold"></span>
-            </div>
+            <nav aria-label="Breadcrumb" dir="ltr" class="flex items-center gap-2 text-xs font-mono-code text-gray-400 bg-white/5 px-3.5 py-1.5 rounded-lg border border-white/10">
+                <a href="#top" id="pp-crumb-portfolio" class="hover:text-white transition-colors cursor-pointer">portfolio</a>
+                <span class="text-gray-600">/</span>
+                <a href="#projects" id="pp-crumb-projects" class="hover:text-white transition-colors cursor-pointer">projects</a>
+                <span class="text-gray-600">/</span>
+                <a href="#" id="pp-slug" target="_blank" rel="noopener noreferrer" class="text-cyan-300 font-semibold hover:text-cyan-200 hover:underline transition-colors cursor-pointer"></a>
+            </nav>
         </div>
 
         <!-- Project Hero Header Banner -->
@@ -616,17 +628,19 @@
             <div id="pp-media-showcase" class="hidden terminal-window rounded-3xl overflow-hidden">
                 <div dir="ltr" class="px-5 py-3.5 bg-slate-900/95 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-rose-500/85"></span>
-                        <span class="w-3 h-3 rounded-full bg-amber-400/85"></span>
-                        <span class="w-3 h-3 rounded-full bg-emerald-500/85"></span>
-                        <span id="pp-media-window-bar" class="ml-2 text-xs font-mono-code text-gray-400 truncate max-w-[240px] sm:max-w-md"></span>
+                        <button type="button" id="pp-dot-close" title="Back to Projects" class="group w-3.5 h-3.5 rounded-full bg-rose-500/90 hover:bg-rose-400 flex items-center justify-center cursor-pointer transition">
+                            <i class="fas fa-times text-[8px] text-rose-950 opacity-0 group-hover:opacity-100"></i>
+                        </button>
+                        <button type="button" id="pp-dot-minimize" title="Collapse / Expand Preview" class="group w-3.5 h-3.5 rounded-full bg-amber-400/90 hover:bg-amber-300 flex items-center justify-center cursor-pointer transition">
+                            <i class="fas fa-minus text-[8px] text-amber-950 opacity-0 group-hover:opacity-100"></i>
+                        </button>
+                        <button type="button" id="pp-dot-fullscreen" title="Open Fullscreen Gallery" class="group w-3.5 h-3.5 rounded-full bg-emerald-500/90 hover:bg-emerald-400 flex items-center justify-center cursor-pointer transition">
+                            <i class="fas fa-expand-alt text-[7px] text-emerald-950 opacity-0 group-hover:opacity-100"></i>
+                        </button>
+                        <span id="pp-media-window-bar" class="hidden ml-2 text-xs font-mono-code text-gray-400 truncate max-w-[240px] sm:max-w-md"></span>
                     </div>
                     <div class="flex items-center gap-2.5">
                         <span class="text-[11px] font-mono-code px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-cyan-300" id="pp-media-badge"></span>
-                        <button type="button" id="pp-expand-img-btn" class="hidden text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-white/10 hover:bg-cyan-500/25 border border-white/15 text-gray-200 hover:text-white cursor-pointer flex items-center gap-1.5 transition">
-                            <i class="fas fa-expand-alt text-cyan-300"></i>
-                            <span data-en="Fullscreen" data-he="מסך מלא">Fullscreen</span>
-                        </button>
                     </div>
                 </div>
                 <div class="p-5 md:p-7">
@@ -726,28 +740,32 @@
     </section>
 
     
-    <!-- Fullscreen Image Lightbox Modal (Supports Multi-Image Gallery Navigation) -->
+    <!-- Fullscreen Media Lightbox Modal (Supports Unified Images + Video Gallery Navigation) -->
     <div id="image-lightbox" class="hidden fixed inset-0 z-[90] bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8" onclick="if(event.target===this) closeLightbox()">
         <div class="relative max-w-6xl w-full terminal-window rounded-2xl overflow-hidden shadow-2xl border border-cyan-400/40">
             <div dir="ltr" class="px-5 py-3 bg-slate-900/95 border-b border-white/10 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-3 h-3 rounded-full bg-rose-500/85 shrink-0"></span>
-                    <span class="w-3 h-3 rounded-full bg-amber-400/85 shrink-0"></span>
-                    <span class="w-3 h-3 rounded-full bg-emerald-500/85 shrink-0"></span>
+                    <button type="button" onclick="closeLightbox()" title="Close (ESC)" class="group w-3.5 h-3.5 rounded-full bg-rose-500/90 hover:bg-rose-400 flex items-center justify-center cursor-pointer shrink-0 transition">
+                        <i class="fas fa-times text-[8px] text-rose-950 opacity-0 group-hover:opacity-100"></i>
+                    </button>
+                    <button type="button" onclick="closeLightbox()" title="Minimize (ESC)" class="group w-3.5 h-3.5 rounded-full bg-amber-400/90 hover:bg-amber-300 flex items-center justify-center cursor-pointer shrink-0 transition">
+                        <i class="fas fa-minus text-[8px] text-amber-950 opacity-0 group-hover:opacity-100"></i>
+                    </button>
+                    <button type="button" onclick="toggleLightboxCompact()" title="Toggle Fit / Expand" class="group w-3.5 h-3.5 rounded-full bg-emerald-500/90 hover:bg-emerald-400 flex items-center justify-center cursor-pointer shrink-0 transition">
+                        <i class="fas fa-expand-alt text-[7px] text-emerald-950 opacity-0 group-hover:opacity-100"></i>
+                    </button>
                     <span id="lightbox-title" class="ml-3 text-xs font-mono-code text-cyan-300 truncate"></span>
                     <span id="lightbox-counter" class="hidden ml-2 px-2 py-0.5 rounded bg-white/10 text-[11px] font-mono-code text-gray-300 shrink-0"></span>
                 </div>
-                <button type="button" onclick="closeLightbox()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 border border-white/15 text-xs font-mono-code text-gray-200 hover:text-white cursor-pointer flex items-center gap-1.5 shrink-0">
-                    <i class="fas fa-times"></i>
-                    <span>ESC / Close</span>
-                </button>
+                <span class="text-[11px] font-mono-code text-gray-400 shrink-0 select-none" data-en="Press ESC to close" data-he="לסגירה לחצו ESC">Press ESC to close</span>
             </div>
-            <div class="relative p-3 sm:p-5 bg-slate-950 flex items-center justify-center max-h-[82vh] overflow-auto">
-                <button type="button" id="lightbox-prev" onclick="stepLightbox(-1)" class="hidden absolute left-4 z-10 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-cyan-500/30 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow-lg">
+            <div id="lightbox-stage" class="relative p-3 sm:p-5 bg-slate-950 flex items-center justify-center max-h-[82vh] overflow-auto">
+                <button type="button" id="lightbox-prev" onclick="stepLightbox(-1)" class="hidden absolute left-4 z-20 w-11 h-11 rounded-full bg-slate-900/90 hover:bg-cyan-500/35 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg">
                     <i class="fas fa-chevron-left"></i>
                 </button>
                 <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[76vh] object-contain rounded-lg">
-                <button type="button" id="lightbox-next" onclick="stepLightbox(1)" class="hidden absolute right-4 z-10 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-cyan-500/30 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow-lg">
+                <video id="lightbox-video" controls playsinline class="hidden max-w-full max-h-[76vh] rounded-lg bg-black focus:outline-none"></video>
+                <button type="button" id="lightbox-next" onclick="stepLightbox(1)" class="hidden absolute right-4 z-20 w-11 h-11 rounded-full bg-slate-900/90 hover:bg-cyan-500/35 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg">
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
@@ -1340,8 +1358,7 @@ cd team-tasks && npm install && npm start
 npm test`,
                 tags: ["Angular 21", "Signals", "RxJS", "Angular Material", "Node.js", "Express", "better-sqlite3", "JWT", "Vitest"],
                 links: [
-                    { label_en: "Live App", label_he: "האתר החי", url: "https://teamtask-1.onrender.com", icon: "fa-external-link-alt", primary: true },
-                    { label_en: "GitHub", label_he: "GitHub", url: "https://github.com/y33144803-pixel/TeamTask", icon: "fab fa-github", primary: false }
+                    { label_en: "GitHub", label_he: "GitHub", url: "https://github.com/y33144803-pixel/TeamTask", icon: "fab fa-github", primary: true }
                 ]
             },
             {
@@ -2277,7 +2294,7 @@ dotnet run --project pack -- create-rsp`,
                     imagePath: "assets/projects/teamtasks.jpg",
                     title_en: "TeamTasks Workspace — Boards, Priorities & Comments",
                     title_he: "ממשק ניהול הצוותים והמשימות ב-TeamTasks",
-                    badge: "Live on Render"
+                    badge: "Angular 21 + Node.js"
                 }
             },
             stm32_sensor_monitor: {
@@ -2382,7 +2399,25 @@ dotnet run --project pack -- create-rsp`,
                     { step: "02", title: "Internal API Gateway", sub: "Scoped Service Fields", icon: "fa-network-wired", color: "purple" },
                     { step: "03", title: "Async Job Runner", sub: "Bulk PDFKit Packages", icon: "fa-file-pdf", color: "cyan" },
                     { step: "04", title: "Idempotent Notifier", sub: "3x Retry + Timeout Guard", icon: "fa-paper-plane", color: "emerald" }
-                ]
+                ],
+                media: {
+                    type: "image_slot",
+                    images: [
+                        {
+                            src: "assets/projects/mvp-reports.jpg",
+                            caption_en: "Active damage reports table with settlement filtering, budget release status, and bulk occupancy PDF package generation.",
+                            caption_he: "טבלת דיווחי נזקים פעילים עם סינון לפי יישוב, סטטוס שחרור תקציב והפקת תיקי אכלוס מרוכזת."
+                        },
+                        {
+                            src: "assets/projects/mvp-health.jpg",
+                            caption_en: "System Health & Performance dashboard tracking settlement processing duration, notification delivery, and retries.",
+                            caption_he: "דשבורד System Health למעקב אחר ביצועי תהליכי יישובים, שליחת התראות וניסיונות חוזרים."
+                        }
+                    ],
+                    title_en: "Damage Reports Management & System Health Dashboard",
+                    title_he: "ממשק ניהול דיווחי נזק ומדדי בריאות המערכת (System Health)",
+                    badge: "Node.js + Express"
+                }
             },
             todo_fullstack_dotnet: {
                 steps: [
@@ -2434,6 +2469,92 @@ dotnet run --project pack -- create-rsp`,
             }
         };
 
+        // --- Unified Project Media Resolver & Extension Fallback ---
+        function getProjectMediaConfig(project) {
+            const visualMeta = projectVisuals[project.id];
+            const media = visualMeta && visualMeta.media ? visualMeta.media : null;
+
+            const defaultImgSrc = `assets/projects/${project.id}.jpg`;
+            const defaultVideoSrc = `assets/projects/recording-${project.id}.mp4`;
+
+            const titleText = (media && media[`title_${currentLang}`]) || project[`title_${currentLang}`];
+            const defaultCaption = (media && media[`caption_${currentLang}`]) || project[`summary_${currentLang}`] || '';
+            const badgeText = (media && media.badge) || (currentLang === 'en' ? 'Preview' : 'תצוגה מקדימה');
+
+            let images = [];
+            if (media && Array.isArray(media.images) && media.images.length > 0) {
+                images = media.images.map(item => ({
+                    src: item.src,
+                    title: titleText,
+                    caption: item[`caption_${currentLang}`] || defaultCaption
+                }));
+            } else if (media && media.imagePath) {
+                images = [{
+                    src: media.imagePath,
+                    title: titleText,
+                    caption: defaultCaption
+                }];
+            } else {
+                images = [{
+                    src: defaultImgSrc,
+                    title: titleText,
+                    caption: defaultCaption
+                }];
+            }
+
+            const videoPaths = [];
+            if (media && media.videoPath) videoPaths.push(media.videoPath);
+            if (!videoPaths.includes(defaultVideoSrc)) videoPaths.push(defaultVideoSrc);
+            if (project.id === 'strauss_car_advisor') {
+                const straussDashVideo = 'assets/projects/recording-strauss-car-advisor.mp4';
+                if (!videoPaths.includes(straussDashVideo)) videoPaths.push(straussDashVideo);
+            }
+
+            return {
+                images,
+                videoPaths,
+                titleText,
+                defaultCaption,
+                badgeText,
+                driveUrl: (media && media.url) || null,
+                liveUrl: (media && media.liveUrl) || null
+            };
+        }
+
+        function handleProjectImgFallback(imgEl, onAllFailed) {
+            const step = parseInt(imgEl.dataset.fallbackStep || '0', 10);
+            const rawSrc = imgEl.getAttribute('src') || '';
+            const base = rawSrc.replace(/\.(jpg|jpeg|png)$/i, '');
+            const exts = ['.JPG', '.png', '.PNG', '.jpeg'];
+            if (step < exts.length) {
+                imgEl.dataset.fallbackStep = String(step + 1);
+                imgEl.src = base + exts[step];
+            } else {
+                imgEl.onerror = null;
+                if (typeof onAllFailed === 'function') {
+                    onAllFailed();
+                }
+            }
+        }
+
+        function handleCardMediaFallback(imgEl) {
+            handleProjectImgFallback(imgEl, () => {
+                const wrap = imgEl.closest('.card-media-preview');
+                imgEl.remove();
+                if (!wrap) return;
+                const vid = wrap.querySelector('.card-preview-vid');
+                if (vid && vid.dataset.videoFailed !== 'true') {
+                    vid.classList.remove('hidden');
+                    const badge = wrap.querySelector('.card-preview-badge');
+                    if (badge) {
+                        badge.innerHTML = '<i class="fas fa-video mr-1"></i>Video';
+                    }
+                } else {
+                    wrap.remove();
+                }
+            });
+        }
+
         // --- Dedicated Full-Page Project View Logic ---
         function openProjectPage(project, pushHash = true) {
             currentOpenProjectId = project.id;
@@ -2442,7 +2563,16 @@ dotnet run --project pack -- create-rsp`,
             iconBox.className = `w-12 h-12 rounded-xl border flex items-center justify-center text-2xl ${accentColors[project.accent] || accentColors.cyan}`;
             iconBox.innerHTML = `<i class="fas ${project.icon}"></i>`;
 
-            document.getElementById('pp-slug').textContent = project.id;
+            const slugEl = document.getElementById('pp-slug');
+            slugEl.textContent = project.id;
+            const primaryLink = (project.links && project.links.find(l => l.primary)) || (project.links && project.links[0]);
+            if (primaryLink && primaryLink.url) {
+                slugEl.href = primaryLink.url;
+                slugEl.classList.remove('pointer-events-none');
+            } else {
+                slugEl.removeAttribute('href');
+                slugEl.classList.add('pointer-events-none');
+            }
             document.getElementById('pp-badge').textContent = project[`badge_${currentLang}`];
             document.getElementById('pp-title').textContent = project[`title_${currentLang}`];
             document.getElementById('pp-overview').textContent = project[`summary_${currentLang}`];
@@ -2483,155 +2613,279 @@ dotnet run --project pack -- create-rsp`,
                 `).join('');
             }
 
-            // Render Media / Screenshot Showcase inside Browser Window Mockup (with Lightbox zoom)
+            // Render Media / Screenshot & Recording Showcase inside Browser Window Mockup (Unified Gallery: Images + Video in the Same Window)
             const mediaCard = document.getElementById('pp-media-showcase');
             const mediaBody = document.getElementById('pp-media-body');
             const windowBar = document.getElementById('pp-media-window-bar');
-            const expandBtn = document.getElementById('pp-expand-img-btn');
-            if (mediaCard && mediaBody) {
-                if (visualMeta && visualMeta.media) {
-                    const m = visualMeta.media;
-                    document.getElementById('pp-media-title').textContent = m[`title_${currentLang}`] || '';
-                    document.getElementById('pp-media-badge').textContent = m.badge || '';
-                    if (windowBar) windowBar.textContent = m.imagePath || m.liveUrl || project.id;
+                        if (mediaCard && mediaBody) {
+                const cfg = getProjectMediaConfig(project);
+                document.getElementById('pp-media-title').textContent = cfg.titleText;
+                document.getElementById('pp-media-badge').textContent = cfg.badgeText;
 
-                    if (m.type === 'video_preview') {
-                        if (expandBtn) expandBtn.classList.add('hidden');
-                        if (windowBar) windowBar.textContent = m.videoPath || m.liveUrl || project.id;
-                        mediaCard.classList.remove('hidden');
-                        mediaBody.innerHTML = `
-                            <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#050914] flex flex-col">
-                                ${m.videoPath ? `
-                                <div class="w-full p-2 sm:p-4 flex items-center justify-center bg-black">
-                                    <video controls preload="metadata" playsinline class="w-full max-h-[520px] rounded-xl bg-black focus:outline-none">
-                                        <source src="${m.videoPath}" type="video/mp4">
-                                        <source src="${m.videoPath.replace(/\.mp4$/i, '.MP4')}" type="video/mp4">
-                                        <source src="${m.videoPath.replace(/\.mp4$/i, '.webm')}" type="video/webm">
-                                        <source src="${m.videoPath.replace(/\.mp4$/i, '.mov')}" type="video/quicktime">
-                                    </video>
-                                </div>
-                                ` : ''}
-                                <div class="p-5 bg-gradient-to-r from-purple-900/25 via-slate-900/90 to-cyan-900/25 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                                    <p class="text-sm text-gray-300 font-light leading-relaxed max-w-2xl">${m[`caption_${currentLang}`]}</p>
-                                    <div class="flex flex-wrap gap-3 shrink-0">
-                                        <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-4 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/45 border border-purple-400/40 text-white font-bold text-xs flex items-center gap-2">
-                                            <i class="fas fa-play-circle text-purple-300"></i>
-                                            <span>${currentLang === 'en' ? 'Open in Drive' : 'צפייה ב-Drive'}</span>
-                                        </a>
-                                        <a href="${m.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-4 py-2 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-400/40 text-white font-bold text-xs flex items-center gap-2">
-                                            <i class="fas fa-external-link-alt text-cyan-300"></i>
-                                            <span>${currentLang === 'en' ? 'Open Live App' : 'פתיחת האתר החי'}</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    } else if (m.type === 'image_slot') {
-                        const rawImages = Array.isArray(m.images) && m.images.length > 0
-                            ? m.images
-                            : (m.imagePath ? [{ src: m.imagePath, caption_en: m.caption_en || '', caption_he: m.caption_he || '' }] : []);
+                // Start all slides as available: false until their actual file loads!
+                const unifiedSlides = cfg.images.map(img => ({
+                    kind: 'image',
+                    src: img.src,
+                    title: img.title || cfg.titleText,
+                    caption: img.caption || cfg.defaultCaption,
+                    available: false
+                }));
 
-                        if (rawImages.length === 0) {
+                const videoSlide = {
+                    kind: 'video',
+                    videoPaths: cfg.videoPaths,
+                    src: cfg.videoPaths[0],
+                    title: cfg.titleText,
+                    caption: currentLang === 'en' ? 'System Walkthrough & Live Recording (MP4)' : 'הסרטת הדגמה חיה של המערכת (MP4)',
+                    available: false
+                };
+                unifiedSlides.push(videoSlide);
+
+                let activeSlideIdx = 0;
+
+                const videoSourcesHtml = cfg.videoPaths.map(vp => `
+                    <source src="${vp}" type="video/mp4">
+                    <source src="${vp.replace(/\.mp4$/i, '.MP4')}" type="video/mp4">
+                    <source src="${vp.replace(/\.mp4$/i, '.webm')}" type="video/webm">
+                    <source src="${vp.replace(/\.mp4$/i, '.mov')}" type="video/quicktime">
+                `).join('');
+
+                const externalButtonsHtml = (cfg.driveUrl || cfg.liveUrl) ? `
+                    <div class="p-4 bg-gradient-to-r from-purple-900/25 via-slate-900/90 to-cyan-900/25 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+                        ${cfg.driveUrl ? `
+                        <a href="${cfg.driveUrl}" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-4 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/45 border border-purple-400/40 text-white font-bold text-xs flex items-center gap-2">
+                            <i class="fas fa-play-circle text-purple-300"></i>
+                            <span>${currentLang === 'en' ? 'Open in Drive' : 'צפייה ב-Drive'}</span>
+                        </a>` : ''}
+                        ${cfg.liveUrl ? `
+                        <a href="${cfg.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-shimmer px-4 py-2 rounded-xl bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-400/40 text-white font-bold text-xs flex items-center gap-2">
+                            <i class="fas fa-external-link-alt text-cyan-300"></i>
+                            <span>${currentLang === 'en' ? 'Open Live App' : 'פתיחת האתר החי'}</span>
+                        </a>` : ''}
+                    </div>
+                ` : '';
+
+                                if (windowBar) windowBar.textContent = unifiedSlides[0].src;
+                // Hide the entire media card until at least one image, video, or external button exists
+                mediaCard.classList.toggle('hidden', !(cfg.driveUrl || cfg.liveUrl));
+
+                mediaBody.innerHTML = `
+                    <div class="group relative rounded-2xl overflow-hidden border border-white/10 bg-[#050914] flex flex-col items-center">
+                        <div class="hidden relative w-full p-2 sm:p-4 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.06),transparent_70%)] min-h-[260px]" id="pp-unified-stage">
+                            <button type="button" id="pp-slide-prev" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-cyan-500/35 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg">
+                                <i class="fas fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" id="pp-slide-next" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-cyan-500/35 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg">
+                                <i class="fas fa-chevron-right text-xs"></i>
+                            </button>
+                            <span id="pp-slide-counter" dir="ltr" class="hidden absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-md bg-slate-950/85 border border-white/15 font-mono-code text-[11px] text-cyan-300"></span>
+
+                            <img id="pp-showcase-img" src="${unifiedSlides[0].src}" alt="${cfg.titleText}" class="hidden w-full max-h-[520px] object-contain rounded-xl cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.01]">
+
+                            <video id="pp-showcase-video" controls preload="metadata" playsinline class="hidden w-full max-h-[520px] rounded-xl bg-black focus:outline-none">
+                                ${videoSourcesHtml}
+                            </video>
+                        </div>
+
+                        <div id="pp-showcase-footer" class="hidden w-full px-5 py-3 text-xs text-gray-400 bg-slate-900/70 border-t border-white/10 flex items-center justify-between gap-2">
+                            <span id="pp-showcase-caption">${unifiedSlides[0].caption}</span>
+                            <span id="pp-showcase-hint" class="font-mono-code text-[11px] text-cyan-300/80 shrink-0">${currentLang === 'en' ? 'Click image to zoom' : 'לחצו להגדלה'}</span>
+                        </div>
+
+                        <div id="pp-gallery-thumbs" class="hidden w-full px-4 py-3 bg-slate-950/90 border-t border-white/10 flex items-center gap-2.5 overflow-x-auto">
+                            ${unifiedSlides.map((s, idx) => s.kind === 'image' ? `
+                                <button type="button" data-slide-idx="${idx}" class="hidden pp-thumb-btn relative shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 border-white/15 opacity-60 hover:opacity-95 transition cursor-pointer bg-slate-900">
+                                    <img src="${s.src}" alt="" class="w-full h-full object-cover">
+                                </button>
+                            ` : `
+                                <button type="button" data-slide-idx="${idx}" class="hidden pp-thumb-btn pp-video-thumb relative shrink-0 w-24 h-14 rounded-lg overflow-hidden border-2 border-white/15 opacity-60 hover:opacity-95 transition cursor-pointer bg-slate-900 flex flex-col items-center justify-center gap-1 text-purple-300">
+                                    <i class="fas fa-play-circle text-lg"></i>
+                                    <span class="font-mono-code text-[10px]">VIDEO</span>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${externalButtonsHtml}
+                    </div>
+                `;
+
+                const getAvailableIndices = () => unifiedSlides
+                    .map((s, i) => (s.available ? i : -1))
+                    .filter(i => i !== -1);
+
+                const renderUnifiedSlide = () => {
+                    const avail = getAvailableIndices();
+                    const imgEl = document.getElementById('pp-showcase-img');
+                    const vidEl = document.getElementById('pp-showcase-video');
+                    const capEl = document.getElementById('pp-showcase-caption');
+                    const hintEl = document.getElementById('pp-showcase-hint');
+                    const cntEl = document.getElementById('pp-slide-counter');
+                    const prevArrow = document.getElementById('pp-slide-prev');
+                    const nextArrow = document.getElementById('pp-slide-next');
+                    const thumbsRow = document.getElementById('pp-gallery-thumbs');
+                    const stageEl = document.getElementById('pp-unified-stage');
+                    const footerEl = document.getElementById('pp-showcase-footer');
+
+                    if (avail.length === 0) {
+                        if (stageEl) stageEl.classList.add('hidden');
+                        if (footerEl) footerEl.classList.add('hidden');
+                        if (thumbsRow) thumbsRow.classList.add('hidden');
+                                                if (!cfg.driveUrl && !cfg.liveUrl) {
                             mediaCard.classList.add('hidden');
-                        } else {
-                            if (expandBtn) expandBtn.classList.remove('hidden');
-                            mediaCard.classList.remove('hidden');
-                            const titleText = m[`title_${currentLang}`] || '';
-                            let activeSlideIdx = 0;
-
-                            const galleryItems = rawImages.map(item => ({
-                                src: item.src,
-                                title: titleText,
-                                caption: item[`caption_${currentLang}`] || m[`caption_${currentLang}`] || ''
-                            }));
-
-                            const thumbsHtml = galleryItems.length > 1 ? `
-                                <div id="pp-gallery-thumbs" class="w-full px-4 py-3 bg-slate-950/90 border-t border-white/10 flex items-center gap-2.5 overflow-x-auto">
-                                    ${galleryItems.map((g, idx) => `
-                                        <button type="button" data-slide-idx="${idx}" class="pp-thumb-btn relative shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 ${idx === 0 ? 'border-cyan-400 opacity-100' : 'border-white/15 opacity-60 hover:opacity-90'} transition cursor-pointer bg-slate-900">
-                                            <img src="${g.src}" alt="" class="w-full h-full object-cover" onerror="if(!this.dataset.triedUpper){this.dataset.triedUpper='1';this.src=this.src.replace(/\.jpg$/i,'.JPG');}else if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src=this.src.replace(/\.jpg$/i,'.png');}else{this.closest('.pp-thumb-btn').remove();}">
-                                        </button>
-                                    `).join('')}
-                                </div>
-                            ` : '';
-
-                            const navArrowsHtml = galleryItems.length > 1 ? `
-                                <button type="button" id="pp-slide-prev" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-900/85 hover:bg-cyan-500/30 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow-lg">
-                                    <i class="fas fa-chevron-left text-xs"></i>
-                                </button>
-                                <button type="button" id="pp-slide-next" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-slate-900/85 hover:bg-cyan-500/30 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow-lg">
-                                    <i class="fas fa-chevron-right text-xs"></i>
-                                </button>
-                                <span id="pp-slide-counter" dir="ltr" class="absolute top-3 right-3 z-10 px-2.5 py-0.5 rounded-md bg-slate-950/85 border border-white/15 font-mono-code text-[11px] text-cyan-300">1 / ${galleryItems.length}</span>
-                            ` : '';
-
-                            mediaBody.innerHTML = `
-                                <div class="group relative rounded-2xl overflow-hidden border border-white/10 bg-[#050914] flex flex-col items-center">
-                                    <div class="relative w-full p-2 sm:p-4 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.06),transparent_70%)] cursor-zoom-in" id="pp-img-zoom-area">
-                                        ${navArrowsHtml}
-                                        <img id="pp-showcase-img" src="${galleryItems[0].src}" alt="${titleText}" class="w-full max-h-[520px] object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.01]" onerror="if(!this.dataset.triedUpper){this.dataset.triedUpper='1';this.src=this.src.replace(/\.jpg$/i,'.JPG');}else if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src=this.src.replace(/\.jpg$/i,'.png');}else{document.getElementById('pp-media-showcase').classList.add('hidden');}">
-                                    </div>
-                                    <div id="pp-showcase-footer" class="w-full px-5 py-3 text-xs text-gray-400 bg-slate-900/70 border-t border-white/10 flex items-center justify-between gap-2">
-                                        <span id="pp-showcase-caption">${galleryItems[0].caption}</span>
-                                        <span class="font-mono-code text-[11px] text-cyan-300/80 shrink-0">${currentLang === 'en' ? 'Click image to zoom' : 'לחצו להגדלה'}</span>
-                                    </div>
-                                    ${thumbsHtml}
-                                </div>
-                            `;
-
-                            const setSlide = (newIdx) => {
-                                activeSlideIdx = (newIdx + galleryItems.length) % galleryItems.length;
-                                const item = galleryItems[activeSlideIdx];
-                                const imgEl = document.getElementById('pp-showcase-img');
-                                const capEl = document.getElementById('pp-showcase-caption');
-                                const cntEl = document.getElementById('pp-slide-counter');
-                                if (imgEl) {
-                                    delete imgEl.dataset.triedUpper;
-                                    delete imgEl.dataset.triedPng;
-                                    imgEl.src = item.src;
-                                }
-                                if (windowBar) windowBar.textContent = item.src;
-                                if (capEl) capEl.textContent = item.caption || '';
-                                if (cntEl) cntEl.textContent = `${activeSlideIdx + 1} / ${galleryItems.length}`;
-                                document.querySelectorAll('.pp-thumb-btn').forEach((btn, i) => {
-                                    if (i === activeSlideIdx) {
-                                        btn.classList.add('border-cyan-400', 'opacity-100');
-                                        btn.classList.remove('border-white/15', 'opacity-60');
-                                    } else {
-                                        btn.classList.remove('border-cyan-400', 'opacity-100');
-                                        btn.classList.add('border-white/15', 'opacity-60');
-                                    }
-                                });
-                            };
-
-                            if (windowBar) windowBar.textContent = galleryItems[0].src;
-
-                            document.getElementById('pp-slide-prev')?.addEventListener('click', (e) => {
-                                e.stopPropagation();
-                                setSlide(activeSlideIdx - 1);
-                            });
-                            document.getElementById('pp-slide-next')?.addEventListener('click', (e) => {
-                                e.stopPropagation();
-                                setSlide(activeSlideIdx + 1);
-                            });
-                            document.querySelectorAll('.pp-thumb-btn').forEach(btn => {
-                                btn.addEventListener('click', () => setSlide(Number(btn.getAttribute('data-slide-idx'))));
-                            });
-
-                            const openZoom = () => {
-                                const resolvedItems = galleryItems.map((g, i) => ({
-                                    ...g,
-                                    src: i === activeSlideIdx ? (document.getElementById('pp-showcase-img')?.src || g.src) : g.src
-                                }));
-                                openLightboxGallery(resolvedItems, activeSlideIdx);
-                            };
-                            document.getElementById('pp-img-zoom-area')?.addEventListener('click', openZoom);
-                            if (expandBtn) expandBtn.onclick = openZoom;
                         }
+                        return;
                     }
-                } else {
-                    mediaCard.classList.add('hidden');
+
+                    mediaCard.classList.remove('hidden');
+                    if (stageEl) stageEl.classList.remove('hidden');
+                    if (footerEl) footerEl.classList.remove('hidden');
+
+                    if (!unifiedSlides[activeSlideIdx] || !unifiedSlides[activeSlideIdx].available) {
+                        activeSlideIdx = avail[0];
+                    }
+
+                    const cur = unifiedSlides[activeSlideIdx];
+                    const posInAvail = avail.indexOf(activeSlideIdx);
+
+                    if (windowBar) windowBar.textContent = cur.src;
+                    if (capEl) capEl.textContent = cur.caption || '';
+
+                    if (cur.kind === 'image') {
+                        if (vidEl) {
+                            vidEl.pause();
+                            vidEl.classList.add('hidden');
+                        }
+                        if (imgEl) {
+                            imgEl.classList.remove('hidden');
+                            if (imgEl.getAttribute('src') !== cur.src) {
+                                delete imgEl.dataset.fallbackStep;
+                                imgEl.src = cur.src;
+                            }
+                        }
+                                                if (hintEl) hintEl.innerHTML = currentLang === 'en' ? 'Click image to zoom' : 'לחצו להגדלה';
+                    } else {
+                        if (imgEl) imgEl.classList.add('hidden');
+                        if (vidEl) vidEl.classList.remove('hidden');
+                                                if (hintEl) hintEl.innerHTML = '<i class="fas fa-video mr-1"></i>MP4';
+                    }
+
+                    const hasMulti = avail.length > 1;
+                    if (prevArrow) prevArrow.classList.toggle('hidden', !hasMulti);
+                    if (nextArrow) nextArrow.classList.toggle('hidden', !hasMulti);
+                    if (cntEl) {
+                        cntEl.classList.toggle('hidden', !hasMulti);
+                        cntEl.textContent = `${posInAvail + 1} / ${avail.length}`;
+                    }
+                    if (thumbsRow) thumbsRow.classList.toggle('hidden', !hasMulti);
+
+                    document.querySelectorAll('.pp-thumb-btn').forEach(btn => {
+                        const sIdx = Number(btn.getAttribute('data-slide-idx'));
+                        const slideObj = unifiedSlides[sIdx];
+                        if (!slideObj || !slideObj.available) {
+                            btn.classList.add('hidden');
+                            return;
+                        }
+                        btn.classList.remove('hidden');
+                        if (sIdx === activeSlideIdx) {
+                            btn.classList.add('border-cyan-400', 'opacity-100');
+                            btn.classList.remove('border-white/15', 'opacity-60');
+                        } else {
+                            btn.classList.remove('border-cyan-400', 'opacity-100');
+                            btn.classList.add('border-white/15', 'opacity-60');
+                        }
+                    });
+                };
+
+                // Probe each image; mark available ONLY when it actually loads
+                unifiedSlides.forEach((s, idx) => {
+                    if (s.kind !== 'image') return;
+                    const probe = new Image();
+                    probe.onload = () => {
+                        s.src = probe.getAttribute('src') || s.src;
+                        s.available = true;
+                        const thumbImg = document.querySelector(`.pp-thumb-btn[data-slide-idx="${idx}"] img`);
+                        if (thumbImg) thumbImg.src = s.src;
+                        renderUnifiedSlide();
+                    };
+                    probe.onerror = function() {
+                        handleProjectImgFallback(this, () => {
+                            s.available = false;
+                            renderUnifiedSlide();
+                        });
+                    };
+                    probe.src = s.src;
+                });
+
+                // Probe video; mark available ONLY when metadata/frames actually load (never show blank player before load)
+                const showcaseVideoEl = document.getElementById('pp-showcase-video');
+                if (showcaseVideoEl) {
+                    const markProjVideoReady = () => {
+                        videoSlide.src = showcaseVideoEl.currentSrc || videoSlide.src;
+                        videoSlide.available = true;
+                        renderUnifiedSlide();
+                    };
+                    const markProjVideoFailed = () => {
+                        videoSlide.available = false;
+                        renderUnifiedSlide();
+                    };
+                    showcaseVideoEl.addEventListener('loadedmetadata', markProjVideoReady, { once: true });
+                    showcaseVideoEl.addEventListener('canplay', markProjVideoReady, { once: true });
+                    const sources = showcaseVideoEl.querySelectorAll('source');
+                    const lastSource = sources[sources.length - 1];
+                    if (lastSource) {
+                        lastSource.addEventListener('error', markProjVideoFailed);
+                    }
+                    showcaseVideoEl.addEventListener('error', markProjVideoFailed);
                 }
+
+                const stepUnifiedSlide = (delta) => {
+                    const avail = getAvailableIndices();
+                    if (avail.length <= 1) return;
+                    const curPos = avail.indexOf(activeSlideIdx);
+                    const nextPos = (curPos + delta + avail.length) % avail.length;
+                    activeSlideIdx = avail[nextPos];
+                    renderUnifiedSlide();
+                };
+
+                document.getElementById('pp-slide-prev')?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    stepUnifiedSlide(-1);
+                });
+                document.getElementById('pp-slide-next')?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    stepUnifiedSlide(1);
+                });
+                document.querySelectorAll('.pp-thumb-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetIdx = Number(btn.getAttribute('data-slide-idx'));
+                        if (unifiedSlides[targetIdx]?.available) {
+                            activeSlideIdx = targetIdx;
+                            renderUnifiedSlide();
+                        }
+                    });
+                });
+
+                const openZoom = () => {
+                    const availSlides = unifiedSlides.filter(s => s.available);
+                    if (availSlides.length === 0) return;
+                    const vidEl = document.getElementById('pp-showcase-video');
+                    if (vidEl) vidEl.pause();
+                    const curSlide = unifiedSlides[activeSlideIdx];
+                    const startIdx = Math.max(0, availSlides.findIndex(s => s === curSlide));
+                    openLightboxGallery(availSlides, startIdx);
+                };
+                document.getElementById('pp-showcase-img')?.addEventListener('click', openZoom);
+                
+                // Wire the 3 macOS window buttons in the project showcase header
+                const dotClose = document.getElementById('pp-dot-close');
+                const dotMin = document.getElementById('pp-dot-minimize');
+                const dotFull = document.getElementById('pp-dot-fullscreen');
+                mediaBody.classList.remove('hidden');
+                if (dotClose) dotClose.onclick = () => closeProjectPage(true, true);
+                if (dotMin) dotMin.onclick = () => mediaBody.classList.toggle('hidden');
+                if (dotFull) dotFull.onclick = openZoom;
+
+                renderUnifiedSlide();
             }
 
             // Configure Previous & Next Project Navigation (bounded, no wrap-around loop)
@@ -2749,6 +3003,16 @@ dotnet run --project pack -- create-rsp`,
         }
 
         backToPortfolioBtn.addEventListener('click', () => closeProjectPage(true, true));
+        document.getElementById('pp-crumb-portfolio')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeProjectPage(false, true);
+            history.replaceState(null, '', '#');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('pp-crumb-projects')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeProjectPage(true, true);
+        });
 
         // Top nav links return from project page to portfolio section cleanly
         document.querySelectorAll('.portfolio-nav, #brand-logo').forEach(link => {
@@ -2843,25 +3107,25 @@ dotnet run --project pack -- create-rsp`,
                     </a>
                 `).join('');
 
-                const cardVisual = projectVisuals[project.id];
-                const mediaObj = cardVisual && cardVisual.media && cardVisual.media.type === 'image_slot' ? cardVisual.media : null;
-                const mediaList = mediaObj
-                    ? (Array.isArray(mediaObj.images) && mediaObj.images.length > 0
-                        ? mediaObj.images
-                        : (mediaObj.imagePath ? [{ src: mediaObj.imagePath }] : []))
-                    : [];
-                const firstImgSrc = mediaList.length > 0 ? mediaList[0].src : null;
-                const extraImgCount = mediaList.length > 1 ? ` +${mediaList.length - 1}` : '';
+                const cfg = getProjectMediaConfig(project);
+                const firstImgSrc = cfg.images[0].src;
+                const firstVidSrc = cfg.videoPaths[0];
+                const extraImgCount = cfg.images.length > 1 ? ` +${cfg.images.length - 1}` : '';
 
-                const cardPreviewHtml = firstImgSrc ? `
-                    <div class="card-img-preview relative mb-4 h-44 rounded-xl overflow-hidden bg-[#050914] border border-white/10 group/thumb">
-                        <img src="${firstImgSrc}" alt="${project[`title_${currentLang}`]}" class="w-full h-full object-cover object-center opacity-90 group-hover/thumb:opacity-100 group-hover/thumb:scale-105 transition-all duration-500" onerror="if(!this.dataset.triedUpper){this.dataset.triedUpper='1';this.src=this.src.replace(/\.jpg$/i,'.JPG');}else if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src=this.src.replace(/\.jpg$/i,'.png');}else{this.closest('.card-img-preview').remove();}">
+                const cardPreviewHtml = `
+                    <div class="card-media-preview relative mb-4 h-44 rounded-xl overflow-hidden bg-[#050914] border border-white/10 group/thumb">
+                        <img src="${firstImgSrc}" alt="${project[`title_${currentLang}`]}" class="card-preview-img w-full h-full object-cover object-center opacity-90 group-hover/thumb:opacity-100 group-hover/thumb:scale-105 transition-all duration-500" onerror="handleCardMediaFallback(this)">
+                        <video muted loop playsinline preload="metadata" class="card-preview-vid hidden w-full h-full object-cover object-center opacity-90 group-hover/thumb:opacity-100 transition-all duration-500" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()">
+                            <source src="${firstVidSrc}" type="video/mp4">
+                            <source src="${firstVidSrc.replace(/\.mp4$/i, '.MP4')}" type="video/mp4">
+                            <source src="${firstVidSrc.replace(/\.mp4$/i, '.webm')}" type="video/webm">
+                        </video>
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
-                        <span dir="ltr" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-slate-950/85 border border-white/15 font-mono-code text-[10px] text-cyan-300 backdrop-blur-md">
-                            <i class="fas fa-images mr-1"></i>${mediaObj.badge || 'Preview'}${extraImgCount}
+                        <span dir="ltr" class="card-preview-badge absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-slate-950/85 border border-white/15 font-mono-code text-[10px] text-cyan-300 backdrop-blur-md">
+                            <i class="fas fa-images mr-1"></i>${cfg.badgeText}${extraImgCount}
                         </span>
                     </div>
-                ` : '';
+                `;
 
                 card.innerHTML = `
                     <div class="card-spotlight"></div>
@@ -2922,6 +3186,22 @@ dotnet run --project pack -- create-rsp`,
                 });
 
                 card.addEventListener('click', () => openProjectPage(project, true));
+                const cardVid = card.querySelector('.card-preview-vid');
+                if (cardVid) {
+                    const markVideoFailed = () => {
+                        cardVid.dataset.videoFailed = 'true';
+                        if (!card.querySelector('.card-preview-img')) {
+                            card.querySelector('.card-media-preview')?.remove();
+                        }
+                    };
+                    const vSources = cardVid.querySelectorAll('source');
+                    const lastVSrc = vSources[vSources.length - 1];
+                    if (lastVSrc) {
+                        lastVSrc.addEventListener('error', markVideoFailed);
+                    }
+                    cardVid.addEventListener('error', markVideoFailed);
+                }
+
                 projectsGrid.appendChild(card);
             });
         }
@@ -3149,22 +3429,40 @@ dotnet run --project pack -- create-rsp`,
         });
 
         
-        // --- Fullscreen Image Lightbox Controls (Single & Multi-Image Gallery) ---
+        // --- Fullscreen Media Lightbox Controls (Unified Images + Video Gallery) ---
         let lightboxItems = [];
         let lightboxIndex = 0;
 
         function renderLightboxSlide() {
             const img = document.getElementById('lightbox-img');
+            const vid = document.getElementById('lightbox-video');
             const titleEl = document.getElementById('lightbox-title');
             const capEl = document.getElementById('lightbox-caption');
             const cntEl = document.getElementById('lightbox-counter');
             const prevBtn = document.getElementById('lightbox-prev');
             const nextBtn = document.getElementById('lightbox-next');
             const item = lightboxItems[lightboxIndex];
-            if (!img || !item) return;
+            if (!item) return;
 
-            img.src = item.src;
-            img.alt = item.title || '';
+            if (item.kind === 'video') {
+                if (img) img.classList.add('hidden');
+                if (vid) {
+                    vid.classList.remove('hidden');
+                    vid.src = item.src;
+                    vid.load();
+                }
+            } else {
+                if (vid) {
+                    vid.pause();
+                    vid.classList.add('hidden');
+                }
+                if (img) {
+                    img.classList.remove('hidden');
+                    img.src = item.src;
+                    img.alt = item.title || '';
+                }
+            }
+
             if (titleEl) titleEl.textContent = item.title || '';
             if (capEl) {
                 capEl.textContent = item.caption || '';
@@ -3196,11 +3494,20 @@ dotnet run --project pack -- create-rsp`,
         }
 
         function openLightbox(src, title, caption) {
-            openLightboxGallery([{ src, title, caption }], 0);
+            openLightboxGallery([{ kind: 'image', src, title, caption }], 0);
+        }
+
+        function toggleLightboxCompact() {
+            const container = document.querySelector('#image-lightbox > div');
+            if (!container) return;
+            container.classList.toggle('max-w-6xl');
+            container.classList.toggle('max-w-[96vw]');
         }
 
         function closeLightbox() {
             const lb = document.getElementById('image-lightbox');
+            const vid = document.getElementById('lightbox-video');
+            if (vid) vid.pause();
             if (!lb) return;
             lb.classList.add('hidden');
             document.body.style.overflow = '';
@@ -3352,9 +3659,82 @@ dotnet run --project pack -- create-rsp`,
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
         animate();
+
+        // --- About Terminal Window Dots Controls ---
+        (() => {
+            const win = document.getElementById('about-terminal-window');
+            const body = document.getElementById('about-terminal-body');
+            const closedBar = document.getElementById('about-terminal-closed-bar');
+            const statusEl = document.getElementById('about-terminal-status');
+            const dotClose = document.getElementById('about-dot-close');
+            const dotMin = document.getElementById('about-dot-minimize');
+            const dotExpand = document.getElementById('about-dot-expand');
+            const reopenBtn = document.getElementById('about-terminal-reopen');
+            if (!win || !body) return;
+
+            dotClose?.addEventListener('click', () => {
+                const isClosed = !closedBar.classList.contains('hidden');
+                if (isClosed) {
+                    closedBar.classList.add('hidden');
+                    body.classList.remove('hidden');
+                    if (statusEl) {
+                        statusEl.textContent = '● READY';
+                        statusEl.className = 'text-[11px] font-mono-code text-emerald-400';
+                    }
+                } else {
+                    body.classList.add('hidden');
+                    closedBar.classList.remove('hidden');
+                    if (statusEl) {
+                        statusEl.textContent = '● CLOSED';
+                        statusEl.className = 'text-[11px] font-mono-code text-rose-400';
+                    }
+                }
+            });
+
+            reopenBtn?.addEventListener('click', () => {
+                closedBar.classList.add('hidden');
+                body.classList.remove('hidden');
+                if (statusEl) {
+                    statusEl.textContent = '● READY';
+                    statusEl.className = 'text-[11px] font-mono-code text-emerald-400';
+                }
+            });
+
+            dotMin?.addEventListener('click', () => {
+                if (!closedBar.classList.contains('hidden')) {
+                    closedBar.classList.add('hidden');
+                    body.classList.remove('hidden');
+                } else {
+                    body.classList.toggle('hidden');
+                }
+                const isHidden = body.classList.contains('hidden');
+                if (statusEl) {
+                    statusEl.textContent = isHidden ? '● MINIMIZED' : '● READY';
+                    statusEl.className = isHidden
+                        ? 'text-[11px] font-mono-code text-amber-400'
+                        : 'text-[11px] font-mono-code text-emerald-400';
+                }
+            });
+
+            dotExpand?.addEventListener('click', () => {
+                if (!closedBar.classList.contains('hidden')) {
+                    closedBar.classList.add('hidden');
+                }
+                body.classList.remove('hidden');
+                win.classList.toggle('ring-2');
+                win.classList.toggle('ring-cyan-400/50');
+                body.classList.toggle('md:p-14');
+                if (statusEl) {
+                    const expanded = win.classList.contains('ring-2');
+                    statusEl.textContent = expanded ? '● EXPANDED' : '● READY';
+                    statusEl.className = 'text-[11px] font-mono-code text-cyan-300';
+                }
+            });
+        })();
     </script>
 </body>
 </html>
+
 <!-- Injection By NetFree -->
 <script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
 <script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
