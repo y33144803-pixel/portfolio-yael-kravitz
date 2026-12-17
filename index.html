@@ -2691,9 +2691,6 @@ dotnet run --project pack -- create-rsp`,
 
                 const videoSourcesHtml = cfg.videoPaths.map(vp => `
                     <source src="${vp}" type="video/mp4">
-                    <source src="${vp.replace(/\.mp4$/i, '.MP4')}" type="video/mp4">
-                    <source src="${vp.replace(/\.mp4$/i, '.webm')}" type="video/webm">
-                    <source src="${vp.replace(/\.mp4$/i, '.mov')}" type="video/quicktime">
                 `).join('');
 
                 const externalButtonsHtml = (cfg.driveUrl || cfg.liveUrl) ? `
