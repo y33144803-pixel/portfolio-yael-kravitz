@@ -2138,7 +2138,7 @@ dotnet run --project pack -- create-rsp`,
                 badge_he: "מהנדסת אימות שבבים ומערכות משובצות",
                 headline_en: "Root-Level Firmware, Real-Time RTOS & UVM Verification.",
                 headline_he: "קושחת זמן אמת, מערכות משובצות ואימות שבבים ב-UVM.",
-                filter: "all",
+                filter: "embedded",
                 pdf_en: "Yael_Kravitz_Embedded_Engineer.pdf",
                 pdf_he: "Enginner_Embedded_יעל_קרביץ.pdf"
             }
@@ -2225,6 +2225,13 @@ dotnet run --project pack -- create-rsp`,
                 ],
                 media: {
                     type: "video_preview",
+                    images: [
+                        {
+                            src: "assets/projects/strauss_car_advisor.JPG",
+                            caption_en: "Strauss Car Advisor interface for net-salary simulation and vehicle comparison.",
+                            caption_he: "ממשק יועץ הרכב של שטראוס לסימולציית שכר נטו והשוואת חלופות."
+                        }
+                    ],
                     videoPath: "assets/projects/recording-strauss-car-advisor.mp4",
                     title_en: "Live Demo & Interactive Architecture Preview",
                     title_he: "הסרטת הדגמת המערכת ותצוגה מקדימה",
@@ -2242,20 +2249,7 @@ dotnet run --project pack -- create-rsp`,
                     { step: "03", title: "Attacker + Tavily", sub: "Gap & Fact Verification", icon: "fa-search", color: "cyan" },
                     { step: "04", title: "Judge Agent", sub: "1-10 GEO Score & ROI", icon: "fa-gavel", color: "emerald" }
                 ],
-                media: {
-                    type: "image_slot",
-                    images: [
-                        {
-                            src: "assets/projects/geopulse-dashboard.jpg",
-                            caption_en: "12 insurance categories audit with real-time Tavily source verification and visibility scoring.",
-                            caption_he: "סריקת 12 קטגוריות ביטוח עם אימות מקורות חי ב-Tavily וציון נראות."
-                        }
-                        // To add more images to any project, simply add another { src: "assets/projects/...", caption_en: "...", caption_he: "..." } object here!
-                    ],
-                    title_en: "GEO Investigation Dashboard & Multi-Agent Transcript",
-                    title_he: "דשבורד חקירת GEO ותמליל 4 הסוכנים",
-                    badge: "Streamlit UI"
-                }
+
             },
             skills_agent: {
                 steps: [
@@ -2266,7 +2260,7 @@ dotnet run --project pack -- create-rsp`,
                 ],
                 media: {
                     type: "image_slot",
-                    imagePath: "assets/projects/skills-agent.jpg",
+                    imagePath: "assets/projects/skills-agent.JPG",
                     title_en: "Windows Desktop File Browser & Agent Skills Panel",
                     title_he: "סייר קבצים ל-Windows ופאנל Agent Skills",
                     badge: "Electron + React 19"
@@ -2279,13 +2273,7 @@ dotnet run --project pack -- create-rsp`,
                     { step: "03", title: "Hybrid Retrieval", sub: "Pinecone + Structured JSON", icon: "fa-database", color: "cyan" },
                     { step: "04", title: "Synthesis Step", sub: "Grounded Gradio Answer", icon: "fa-check-double", color: "emerald" }
                 ],
-                media: {
-                    type: "image_slot",
-                    imagePath: "assets/projects/rag-workflow.jpg",
-                    title_en: "Event-Driven LlamaIndex Workflow Diagram",
-                    title_he: "תרשים זרימת אירועים ב-LlamaIndex Workflows",
-                    badge: "Hybrid RAG"
-                }
+
             },
             teamtask: {
                 steps: [
@@ -2296,7 +2284,18 @@ dotnet run --project pack -- create-rsp`,
                 ],
                 media: {
                     type: "image_slot",
-                    imagePath: "assets/projects/teamtasks.jpg",
+                    images: [
+                        {
+                            src: "assets/projects/teamtasks.JPG",
+                            caption_en: "TeamTasks workspace — boards, priorities, and comments.",
+                            caption_he: "ממשק ניהול הצוותים והמשימות ב-TeamTasks."
+                        },
+                        {
+                            src: "assets/projects/teamtasks-1.JPG",
+                            caption_en: "Additional TeamTasks view showing project & task management.",
+                            caption_he: "תצוגה נוספת של ניהול הפרויקטים והמשימות ב-TeamTasks."
+                        }
+                    ],
                     title_en: "TeamTasks Workspace — Boards, Priorities & Comments",
                     title_he: "ממשק ניהול הצוותים והמשימות ב-TeamTasks",
                     badge: "Angular 21 + Node.js"
@@ -2309,13 +2308,7 @@ dotnet run --project pack -- create-rsp`,
                     { step: "03", title: "FreeRTOS Scheduler", sub: "CMSIS-RTOS v2 @ 32MHz", icon: "fa-microchip", color: "purple" },
                     { step: "04", title: "alarmTask (20ms)", sub: "Pre-emptive LED Control", icon: "fa-bell", color: "emerald" }
                 ],
-                media: {
-                    type: "image_slot",
-                    imagePath: "assets/projects/stm32-monitor.jpg",
-                    title_en: "STM32 NUCLEO-L152RE Hardware Pinout & RTOS Tasks",
-                    title_he: "חיווט חומרה ומשימות זמן אמת ב-STM32L152",
-                    badge: "ARM Cortex-M3"
-                }
+
             },
             uvm_calculator_verification: {
                 steps: [
@@ -2324,13 +2317,7 @@ dotnet run --project pack -- create-rsp`,
                     { step: "03", title: "32-Bit Calculator DUT", sub: "SystemVerilog Design", icon: "fa-microchip", color: "cyan" },
                     { step: "04", title: "Reference Scoreboard", sub: "Automated Mismatch Check", icon: "fa-check-circle", color: "emerald" }
                 ],
-                media: {
-                    type: "image_slot",
-                    imagePath: "assets/projects/uvm-waves.jpg",
-                    title_en: "UVM Testbench Hierarchy & Simulation Waveforms",
-                    title_he: "היררכיית UVM וגלי סימולציה",
-                    badge: "EDA Playground"
-                }
+
             },
             stm32_arduino_wokwi: {
                 steps: [
@@ -2343,12 +2330,12 @@ dotnet run --project pack -- create-rsp`,
                     type: "image_slot",
                     images: [
                         {
-                            src: "assets/projects/traffic-control.jpg",
+                            src: "assets/projects/traffic-control.JPG",
                             caption_en: "STM32 ARM Cortex-M register-level traffic light controller simulation in Wokwi.",
                             caption_he: "סימולציית בקר רמזור ב-STM32 (ARM Cortex-M) ברמת רגיסטרים ו-GPIO ב-Wokwi."
                         },
                         {
-                            src: "assets/projects/simon-game.jpg",
+                            src: "assets/projects/simon-game.JPG",
                             caption_en: "Arduino Simon memory game driven by a Finite State Machine (FSM) and input debouncing in Wokwi.",
                             caption_he: "משחק זיכרון Simon ב-Arduino המבוסס על מכונת מצבים (FSM) וסינון רעשים ב-Wokwi."
                         }
@@ -2372,7 +2359,20 @@ dotnet run --project pack -- create-rsp`,
                     { step: "02", title: "MCP Client Bridge", sub: "HTTP / SSE Tool Discovery", icon: "fa-plug", color: "purple" },
                     { step: "03", title: "Remote Docs / GitMCP", sub: "Live Framework Reference", icon: "fa-book", color: "cyan" },
                     { step: "04", title: "Gemini Step-by-Step", sub: "Code Example + Exercise", icon: "fa-graduation-cap", color: "emerald" }
-                ]
+                ],
+                media: {
+                    type: "image_slot",
+                    images: [
+                        {
+                            src: "assets/projects/mcp_tutor.JPG",
+                            caption_en: "MCP Tutor interactive web chat connected to live documentation servers.",
+                            caption_he: "צ'אט הלימוד MCP Tutor המחובר לשרתי תיעוד חיים."
+                        }
+                    ],
+                    title_en: "MCP Tutor — Live Docs AI Teacher",
+                    title_he: "ממשק הלימוד של MCP Tutor",
+                    badge: "FastAPI + MCP"
+                }
             },
             mcp_weather_agent: {
                 steps: [
@@ -2396,7 +2396,20 @@ dotnet run --project pack -- create-rsp`,
                     { step: "02", title: "OpenAI Translation", sub: "Windows CMD Synthesis", icon: "fa-brain", color: "blue" },
                     { step: "03", title: "Safe-Mode Guardrail", sub: "Blocks Destructive Ops", icon: "fa-shield-alt", color: "cyan" },
                     { step: "04", title: "Verified Command", sub: "Safe CLI Output", icon: "fa-terminal", color: "emerald" }
-                ]
+                ],
+                media: {
+                    type: "image_slot",
+                    images: [
+                        {
+                            src: "assets/projects/cli_agent.JPG",
+                            caption_en: "Gradio UI translating natural language into safe Windows terminal commands.",
+                            caption_he: "ממשק Gradio להמרת שפה טבעית לפקודות טרמינל בטוחות."
+                        }
+                    ],
+                    title_en: "NL-to-CLI Safe Agent Interface",
+                    title_he: "ממשק סוכן המרת שפה טבעית לפקודות CLI",
+                    badge: "Python + Gradio"
+                }
             },
             mvp_damage_reporting: {
                 steps: [
@@ -2409,12 +2422,12 @@ dotnet run --project pack -- create-rsp`,
                     type: "image_slot",
                     images: [
                         {
-                            src: "assets/projects/mvp-reports.jpg",
+                            src: "assets/projects/mvp-reports.JPG",
                             caption_en: "Active damage reports table with settlement filtering, budget release status, and bulk occupancy PDF package generation.",
                             caption_he: "טבלת דיווחי נזקים פעילים עם סינון לפי יישוב, סטטוס שחרור תקציב והפקת תיקי אכלוס מרוכזת."
                         },
                         {
-                            src: "assets/projects/mvp-health.jpg",
+                            src: "assets/projects/mvp-health.JPG",
                             caption_en: "System Health & Performance dashboard tracking settlement processing duration, notification delivery, and retries.",
                             caption_he: "דשבורד System Health למעקב אחר ביצועי תהליכי יישובים, שליחת התראות וניסיונות חוזרים."
                         }
@@ -2430,7 +2443,25 @@ dotnet run --project pack -- create-rsp`,
                     { step: "02", title: ".NET 8 Minimal API", sub: "JWT, BCrypt & Rate Limit", icon: "fa-server", color: "indigo" },
                     { step: "03", title: "EF Core + MySQL", sub: "Auto Migrations & CRUD", icon: "fa-database", color: "blue" },
                     { step: "04", title: "Docker & Swagger", sub: "Health Checks & Docs", icon: "fa-box", color: "emerald" }
-                ]
+                ],
+                media: {
+                    type: "image_slot",
+                    images: [
+                        {
+                            src: "assets/projects/todo_fullstack_dotnet.JPG",
+                            caption_en: "TaskFlow Full-Stack interface (.NET 8 + React).",
+                            caption_he: "ממשק מערכת ניהול המשימות ב-.NET 8 ו-React."
+                        },
+                        {
+                            src: "assets/projects/todo_fullstack_dotnet-2.JPG",
+                            caption_en: "Additional TaskFlow view showing task CRUD workflows.",
+                            caption_he: "תצוגה נוספת של ניהול המשימות במערכת."
+                        }
+                    ],
+                    title_en: "TaskFlow Full-Stack (.NET 8 + MySQL + React)",
+                    title_he: "ממשק מערכת המשימות Full-Stack (.NET 8 + React)",
+                    badge: ".NET 8 + React"
+                }
             },
             helpdesk_system: {
                 steps: [
@@ -2438,7 +2469,30 @@ dotnet run --project pack -- create-rsp`,
                     { step: "02", title: "Zod + Hook Form", sub: "Strict Input Validation", icon: "fa-check-square", color: "purple" },
                     { step: "03", title: "Context + Reducer", sub: "Predictable State Store", icon: "fa-layer-group", color: "blue" },
                     { step: "04", title: "Threaded Tickets", sub: "Status, Priority & Comments", icon: "fa-headset", color: "emerald" }
-                ]
+                ],
+                media: {
+                    type: "image_slot",
+                    images: [
+                        {
+                            src: "assets/projects/helpdesk_system.JPG",
+                            caption_en: "Helpdesk ticketing dashboard.",
+                            caption_he: "דשבורד ניהול כרטיסי התמיכה ב-Helpdesk."
+                        },
+                        {
+                            src: "assets/projects/helpdesk_system-2.JPG",
+                            caption_en: "Helpdesk ticket details and role-based actions.",
+                            caption_he: "פרטי פנייה ופעולות מבוססות הרשאה."
+                        },
+                        {
+                            src: "assets/projects/helpdesk_system-3.JPG",
+                            caption_en: "Additional Helpdesk view with threaded comments.",
+                            caption_he: "תצוגה נוספת של המערכת ודיונים משורשרים."
+                        }
+                    ],
+                    title_en: "Helpdesk Support Ticketing System",
+                    title_he: "ממשק מערכת Helpdesk לניהול פניות",
+                    badge: "React 19 + MUI"
+                }
             },
             cv_site_api: {
                 steps: [
@@ -2479,9 +2533,6 @@ dotnet run --project pack -- create-rsp`,
             const visualMeta = projectVisuals[project.id];
             const media = visualMeta && visualMeta.media ? visualMeta.media : null;
 
-            const defaultImgSrc = `assets/projects/${project.id}.jpg`;
-            const defaultVideoSrc = `assets/projects/recording-${project.id}.mp4`;
-
             const titleText = (media && media[`title_${currentLang}`]) || project[`title_${currentLang}`];
             const defaultCaption = (media && media[`caption_${currentLang}`]) || project[`summary_${currentLang}`] || '';
             const badgeText = (media && media.badge) || (currentLang === 'en' ? 'Preview' : 'תצוגה מקדימה');
@@ -2499,21 +2550,10 @@ dotnet run --project pack -- create-rsp`,
                     title: titleText,
                     caption: defaultCaption
                 }];
-            } else {
-                images = [{
-                    src: defaultImgSrc,
-                    title: titleText,
-                    caption: defaultCaption
-                }];
             }
 
             const videoPaths = [];
             if (media && media.videoPath) videoPaths.push(media.videoPath);
-            if (!videoPaths.includes(defaultVideoSrc)) videoPaths.push(defaultVideoSrc);
-            if (project.id === 'strauss_car_advisor') {
-                const straussDashVideo = 'assets/projects/recording-strauss-car-advisor.mp4';
-                if (!videoPaths.includes(straussDashVideo)) videoPaths.push(straussDashVideo);
-            }
 
             return {
                 images,
@@ -2627,24 +2667,25 @@ dotnet run --project pack -- create-rsp`,
                 document.getElementById('pp-media-title').textContent = cfg.titleText;
                 document.getElementById('pp-media-badge').textContent = cfg.badgeText;
 
-                // Start all slides as available: false until their actual file loads!
+                // All configured images & videos exist, display them directly without probing
                 const unifiedSlides = cfg.images.map(img => ({
                     kind: 'image',
                     src: img.src,
                     title: img.title || cfg.titleText,
                     caption: img.caption || cfg.defaultCaption,
-                    available: false
+                    available: true
                 }));
 
-                const videoSlide = {
-                    kind: 'video',
-                    videoPaths: cfg.videoPaths,
-                    src: cfg.videoPaths[0],
-                    title: cfg.titleText,
-                    caption: currentLang === 'en' ? 'System Walkthrough & Live Recording (MP4)' : 'הסרטת הדגמה חיה של המערכת (MP4)',
-                    available: false
-                };
-                unifiedSlides.push(videoSlide);
+                if (cfg.videoPaths.length > 0) {
+                    unifiedSlides.push({
+                        kind: 'video',
+                        videoPaths: cfg.videoPaths,
+                        src: cfg.videoPaths[0],
+                        title: cfg.titleText,
+                        caption: currentLang === 'en' ? 'System Walkthrough & Live Recording (MP4)' : 'הסרטת הדגמה חיה של המערכת (MP4)',
+                        available: true
+                    });
+                }
 
                 let activeSlideIdx = 0;
 
@@ -2670,7 +2711,7 @@ dotnet run --project pack -- create-rsp`,
                     </div>
                 ` : '';
 
-                                if (windowBar) windowBar.textContent = unifiedSlides[0].src;
+                                if (windowBar) windowBar.textContent = unifiedSlides.length > 0 ? unifiedSlides[0].src : "";
                 // Hide the entire media card until at least one image, video, or external button exists
                 mediaCard.classList.toggle('hidden', !(cfg.driveUrl || cfg.liveUrl));
 
@@ -2685,7 +2726,7 @@ dotnet run --project pack -- create-rsp`,
                             </button>
                             <span id="pp-slide-counter" dir="ltr" class="hidden absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-md bg-slate-950/85 border border-white/15 font-mono-code text-[11px] text-cyan-300"></span>
 
-                            <img id="pp-showcase-img" src="${unifiedSlides[0].src}" alt="${cfg.titleText}" class="hidden w-full max-h-[520px] object-contain rounded-xl cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.01]">
+                            <img id="pp-showcase-img" src="${unifiedSlides.length > 0 ? unifiedSlides[0].src : ''}" alt="${cfg.titleText}" class="hidden w-full max-h-[520px] object-contain rounded-xl cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.01]">
 
                             <video id="pp-showcase-video" controls preload="metadata" playsinline class="hidden w-full max-h-[520px] rounded-xl bg-black focus:outline-none">
                                 ${videoSourcesHtml}
@@ -2693,7 +2734,7 @@ dotnet run --project pack -- create-rsp`,
                         </div>
 
                         <div id="pp-showcase-footer" class="hidden w-full px-5 py-3 text-xs text-gray-400 bg-slate-900/70 border-t border-white/10 flex items-center justify-between gap-2">
-                            <span id="pp-showcase-caption">${unifiedSlides[0].caption}</span>
+                            <span id="pp-showcase-caption">${unifiedSlides.length > 0 ? unifiedSlides[0].caption : ''}</span>
                             <span id="pp-showcase-hint" class="font-mono-code text-[11px] text-cyan-300/80 shrink-0">${currentLang === 'en' ? 'Click image to zoom' : 'לחצו להגדלה'}</span>
                         </div>
 
@@ -3113,24 +3154,23 @@ dotnet run --project pack -- create-rsp`,
                 `).join('');
 
                 const cfg = getProjectMediaConfig(project);
-                const firstImgSrc = cfg.images[0].src;
-                const firstVidSrc = cfg.videoPaths[0];
-                const extraImgCount = cfg.images.length > 1 ? ` +${cfg.images.length - 1}` : '';
+                let cardPreviewHtml = '';
+                if (cfg.images.length > 0 || cfg.videoPaths.length > 0) {
+                    const firstImgSrc = cfg.images.length > 0 ? cfg.images[0].src : '';
+                    const firstVidSrc = cfg.videoPaths.length > 0 ? cfg.videoPaths[0] : '';
+                    const extraImgCount = cfg.images.length > 1 ? ` +${cfg.images.length - 1}` : '';
 
-                const cardPreviewHtml = `
+                    cardPreviewHtml = `
                     <div class="card-media-preview relative mb-4 h-44 rounded-xl overflow-hidden bg-[#050914] border border-white/10 group/thumb">
-                        <img src="${firstImgSrc}" alt="${project[`title_${currentLang}`]}" class="card-preview-img w-full h-full object-cover object-center opacity-90 group-hover/thumb:opacity-100 group-hover/thumb:scale-105 transition-all duration-500" onerror="handleCardMediaFallback(this)">
-                        <video muted loop playsinline preload="metadata" class="card-preview-vid hidden w-full h-full object-cover object-center opacity-90 group-hover/thumb:opacity-100 transition-all duration-500" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()">
-                            <source src="${firstVidSrc}" type="video/mp4">
-                            <source src="${firstVidSrc.replace(/\.mp4$/i, '.MP4')}" type="video/mp4">
-                            <source src="${firstVidSrc.replace(/\.mp4$/i, '.webm')}" type="video/webm">
-                        </video>
+                        ${firstImgSrc ? `<img src="${firstImgSrc}" alt="${project[`title_${currentLang}`]}" class="card-preview-img w-full h-full object-cover object-center opacity-90 group-hover/thumb:opacity-100 group-hover/thumb:scale-105 transition-all duration-500">` : ''}
+                        ${(!firstImgSrc && firstVidSrc) ? `<video muted loop playsinline preload="metadata" class="card-preview-vid w-full h-full object-cover object-center opacity-90 group-hover/thumb:opacity-100 transition-all duration-500" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()"><source src="${firstVidSrc}" type="video/mp4"></video>` : ''}
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
                         <span dir="ltr" class="card-preview-badge absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-slate-950/85 border border-white/15 font-mono-code text-[10px] text-cyan-300 backdrop-blur-md">
-                            <i class="fas fa-images mr-1"></i>${cfg.badgeText}${extraImgCount}
+                            <i class="fas ${firstImgSrc ? 'fa-images' : 'fa-video'} mr-1"></i>${cfg.badgeText}${extraImgCount}
                         </span>
                     </div>
                 `;
+                }
 
                 card.innerHTML = `
                     <div class="card-spotlight"></div>
@@ -3334,7 +3374,7 @@ dotnet run --project pack -- create-rsp`,
         const copyEmailText = document.getElementById('copy-email-text');
         if (copyEmailBtn) {
             copyEmailBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText('Yael Kravitz | Email: y33144803@gmail.com | Phone: 053-3144803 | GitHub: https://github.com/y33144803-pixel');
+                navigator.clipboard.writeText('Yael Kravitz | Portfolio: https://y33144803-pixel.github.io/portfolio-yael-kravitz/ | Email: y33144803@gmail.com | Phone: 053-3144803 | GitHub: https://github.com/y33144803-pixel');
                 copyEmailText.textContent = currentLang === 'en' ? 'Copied!' : 'הועתק!';
                 setTimeout(() => {
                     copyEmailText.textContent = currentLang === 'en' ? 'Copy Contact Info' : 'העתק פרטי קשר';
@@ -3349,8 +3389,14 @@ dotnet run --project pack -- create-rsp`,
         const aiMessages = document.getElementById('ai-messages');
         const aiForm = document.getElementById('ai-form');
 
-        toggleAiBtn.addEventListener('click', () => aiDrawer.classList.toggle('hidden'));
-        closeAiBtn.addEventListener('click', () => aiDrawer.classList.add('hidden'));
+        toggleAiBtn.addEventListener('click', () => {
+            aiDrawer.classList.remove('hidden');
+            toggleAiBtn.classList.add('hidden');
+        });
+        closeAiBtn.addEventListener('click', () => {
+            aiDrawer.classList.add('hidden');
+            toggleAiBtn.classList.remove('hidden');
+        });
 
         const knowledgeBase = {
             superpower: {
@@ -3739,6 +3785,10 @@ dotnet run --project pack -- create-rsp`,
     </script>
 </body>
 </html>
+
+<!-- Injection By NetFree -->
+<script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
+<script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
 
 <!-- Injection By NetFree -->
 <script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
